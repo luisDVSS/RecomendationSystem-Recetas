@@ -1,8 +1,8 @@
 import { Check, Clock, Eye, Heart, Leaf, LogOut, RotateCcw, Star } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { RecipeCard } from "../components/ui/RecipeCard";
-import { useEatTeam } from "../context/EatTeamContext";
+import { useEatTeam } from "../context/useEatTeam";
 import { ALL_CATEGORIES, RECIPE_BY_ID } from "../data/catalog";
 
 const NOMBRE_ETAPA = {
@@ -30,6 +30,12 @@ export default function Perfil() {
   const [tab, setTab] = useState<"calificaciones" | "favoritos" | "vistas">("calificaciones");
   const [guardadoOk, setGuardadoOk] = useState(false);
 
+  useEffect(() => {
+    if (!guardadoOk) return;
+    const timer = setTimeout(() => setGuardadoOk(false), 1800);
+    return () => clearTimeout(timer);
+  }, [guardadoOk]);
+
   if (!usuario) {
     return (
       <section className="section">
@@ -55,7 +61,6 @@ export default function Perfil() {
       : [...usuario.categoriasFavoritas, cat];
     actualizarPerfilGusto(nuevas, usuario.preferencias);
     setGuardadoOk(true);
-    setTimeout(() => setGuardadoOk(false), 1800);
   };
 
   const togglePreferencia = (campo: "vegetariano" | "rapido30Min") => {

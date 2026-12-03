@@ -1,7 +1,5 @@
 import {
-  createContext,
   useCallback,
-  useContext,
   useEffect,
   useMemo,
   useState,
@@ -13,45 +11,15 @@ import {
   generarRecomendaciones,
   obtenerCalificacionesEfectivas,
 } from "../lib/recommender";
-import type {
-  EtapaHibrida,
-  PreferenciasUsuario,
-  Recomendacion,
-  UsuarioActivo,
-  VecinoSimilitud,
-} from "../types/eatteam";
+import type { PreferenciasUsuario, UsuarioActivo } from "../types/eatteam";
+import {
+  EatTeamContext,
+  type EatTeamContextValue,
+  type RegistroPayload,
+} from "./eatTeamContextDef";
 
 const STORAGE_USER_KEY = "eatteam_usuario_activo_v1";
 const STORAGE_ACCOUNTS_KEY = "eatteam_cuentas_v1";
-
-interface RegistroPayload {
-  nombre: string;
-  correo: string;
-  contrasena: string;
-}
-
-interface EatTeamContextValue {
-  usuario: UsuarioActivo | null;
-  kVecinos: number;
-  setKVecinos: (k: number) => void;
-  etapa: EtapaHibrida;
-  promedioUsuario: number;
-  vecinos: VecinoSimilitud[];
-  recomendaciones: Recomendacion[];
-  popularidad: Record<string, { puntaje: number; votos: number; promedioSimple: number }>;
-  calificacionesEfectivas: Record<string, number>;
-  registrarUsuario: (datos: RegistroPayload) => { ok: boolean; error?: string };
-  iniciarSesion: (correo: string, contrasena: string) => { ok: boolean; error?: string };
-  cerrarSesion: () => void;
-  completarOnboarding: (categorias: string[], preferencias: PreferenciasUsuario) => void;
-  actualizarPerfilGusto: (categorias: string[], preferencias: PreferenciasUsuario) => void;
-  calificarReceta: (recetaId: string, estrellas: number) => void;
-  alternarFavorito: (recetaId: string) => void;
-  registrarVista: (recetaId: string) => void;
-  reiniciarDemo: () => void;
-}
-
-const EatTeamContext = createContext<EatTeamContextValue | null>(null);
 
 function leerJson<T>(clave: string, fallback: T): T {
   try {
@@ -214,6 +182,9 @@ export function EatTeamProvider({ children }: { children: ReactNode }) {
   const registrarVista = useCallback((recetaId: string) => {
     setUsuario((prev) => {
       if (!prev) return prev;
+      if (prev.vistas[prev.vistas.length - 1] === recetaId) {
+        return prev;
+      }
       const filtradas = prev.vistas.filter((id) => id !== recetaId);
       return { ...prev, vistas: [...filtradas, recetaId] };
     });
@@ -258,6 +229,8 @@ export function EatTeamProvider({ children }: { children: ReactNode }) {
     setKVecinos,
     etapa: resultadoMotor.etapa,
     promedioUsuario: resultadoMotor.promedioUsuario,
+    promedioGlobal: resultadoMotor.promedioGlobal,
+    avisoColaborativo: resultadoMotor.avisoColaborativo,
     vecinos: resultadoMotor.vecinos,
     recomendaciones: resultadoMotor.recomendaciones,
     popularidad,
@@ -274,12 +247,4 @@ export function EatTeamProvider({ children }: { children: ReactNode }) {
   };
 
   return <EatTeamContext.Provider value={value}>{children}</EatTeamContext.Provider>;
-}
-
-export function useEatTeam(): EatTeamContextValue {
-  const ctx = useContext(EatTeamContext);
-  if (!ctx) {
-    throw new Error("useEatTeam debe usarse dentro de EatTeamProvider");
-  }
-  return ctx;
 }

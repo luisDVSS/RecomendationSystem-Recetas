@@ -1,7 +1,7 @@
 import { Check, Clock, Leaf, Sparkles } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { useEatTeam } from "../context/EatTeamContext";
+import { useEatTeam } from "../context/useEatTeam";
 import { ALL_CATEGORIES, RECIPES } from "../data/catalog";
 
 const DESCRIPCIONES_CATEGORIA: Record<string, string> = {

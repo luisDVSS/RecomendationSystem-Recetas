@@ -1,7 +1,7 @@
 import { Menu, User, X } from "lucide-react";
 import { useState } from "react";
 import { Link, NavLink } from "react-router-dom";
-import { useEatTeam } from "../../context/EatTeamContext";
+import { useEatTeam } from "../../context/useEatTeam";
 import { Brand } from "./Brand";
 import { NAV_LINKS } from "./navLinks";
 

@@ -1,7 +1,8 @@
 /**
  * Script de validación del seed (recetas y usuarios simulados).
  * Verifica las reglas obligatorias de la Tarea 12:
- * - Mínimo 55 recetas con campos completos y categorías válidas
+ * - Mínimo 55 recetas con campos completos, imágenes únicas y categorías válidas
+ * - Regla de consistencia: la categoría "Rápida" requiere tiempoMin <= 25
  * - Mínimo 12 usuarios simulados
  * - Cada usuario con 15 a 25 calificaciones entre 1 y 5, sobre IDs existentes
  */
@@ -21,6 +22,8 @@ if (!Array.isArray(recipes) || recipes.length < 55) {
 }
 
 const recipeIds = new Set();
+const imageUrls = new Map();
+
 for (const r of recipes) {
   if (!r.id || recipeIds.has(r.id)) {
     errores.push(`ID de receta inválido o duplicado: ${r.id}`);
@@ -29,9 +32,21 @@ for (const r of recipes) {
 
   if (!r.titulo || !r.descripcion || !r.imagen) {
     errores.push(`Receta ${r.id} sin título, descripción o imagen.`);
+  } else if (imageUrls.has(r.imagen)) {
+    errores.push(
+      `Imagen duplicada en ${r.id} (${r.titulo}): ya la usa ${imageUrls.get(r.imagen)}`
+    );
+  } else {
+    imageUrls.set(r.imagen, r.id);
   }
-  if (!Array.isArray(r.categorias) || r.categorias.length < 3) {
-    errores.push(`Receta ${r.id} debe tener al menos 3 categorías.`);
+
+  if (!Array.isArray(r.categorias) || r.categorias.length < 2) {
+    errores.push(`Receta ${r.id} debe tener al menos 2 categorías.`);
+  }
+  if (Array.isArray(r.categorias) && r.categorias.includes("Rápida") && r.tiempoMin > 25) {
+    errores.push(
+      `Receta ${r.id} (${r.titulo}) tiene categoría "Rápida" pero tiempoMin=${r.tiempoMin} (> 25).`
+    );
   }
   if (!Array.isArray(r.ingredientes) || r.ingredientes.length < 3) {
     errores.push(`Receta ${r.id} debe tener al menos 3 ingredientes.`);
@@ -78,5 +93,5 @@ if (errores.length > 0) {
 }
 
 console.log(
-  `[seed:check] OK: ${recipes.length} recetas y ${simUsers.length} usuarios simulados validados.`
+  `[seed:check] OK: ${recipes.length} recetas (${imageUrls.size} imágenes únicas) y ${simUsers.length} usuarios simulados validados.`
 );

@@ -1,6 +1,6 @@
 import { Clock, Flame, Heart, Sparkles } from "lucide-react";
 import { Link } from "react-router-dom";
-import { useEatTeam } from "../../context/EatTeamContext";
+import { useEatTeam } from "../../context/useEatTeam";
 import type { Receta } from "../../types/eatteam";
 import { RatingStars } from "./RatingStars";
 import { RecipeImage } from "./RecipeImage";

@@ -4,7 +4,7 @@ import { Link, useParams } from "react-router-dom";
 import { RatingStars } from "../components/ui/RatingStars";
 import { RecipeCard } from "../components/ui/RecipeCard";
 import { RecipeImage } from "../components/ui/RecipeImage";
-import { useEatTeam } from "../context/EatTeamContext";
+import { useEatTeam } from "../context/useEatTeam";
 import { RECIPE_BY_ID, RECIPES } from "../data/catalog";
 import { recomendarSimilares } from "../lib/recommender";
 
@@ -25,12 +25,14 @@ export default function RecetaDetalle() {
   } = useEatTeam();
 
   const receta = id ? RECIPE_BY_ID[id] : undefined;
+  const recetaId = receta?.id;
+  const usuarioId = usuario?.id;
 
   useEffect(() => {
-    if (receta && usuario) {
-      registrarVista(receta.id);
+    if (recetaId && usuarioId) {
+      registrarVista(recetaId);
     }
-  }, [receta, usuario, registrarVista]);
+  }, [recetaId, usuarioId, registrarVista]);
 
   const similares = useMemo(() => {
     if (!receta) return [];

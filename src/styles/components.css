@@ -1702,3 +1702,32 @@
     border: 1px solid #ccc !important;
   }
 }
+
+
+/* ---------- Avisos colaborativos y resaltado de vecinos usados ---------- */
+
+.collab-notice {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.85rem 1.05rem;
+  margin-bottom: 1.15rem;
+  border-radius: var(--r-sm);
+  border: 1px solid rgba(176, 147, 91, 0.45);
+  background: rgba(197, 163, 118, 0.16);
+  color: var(--ink);
+  font-size: 0.88rem;
+}
+
+.sim-row.is-used {
+  border: 1px solid var(--ok);
+  background: rgba(95, 122, 82, 0.12);
+}
+
+.used-badge {
+  padding: 0.15rem 0.5rem;
+  border-radius: var(--r-pill);
+  background: var(--ok);
+  color: #fff;
+  font-size: 0.7rem;
+}

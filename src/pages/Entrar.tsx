@@ -1,7 +1,7 @@
 import { LogIn, Sparkles, UserPlus } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { Navigate, useNavigate } from "react-router-dom";
-import { useEatTeam } from "../context/EatTeamContext";
+import { useEatTeam } from "../context/useEatTeam";
 
 /**
  * Página de acceso: registro sencillo (nombre, correo, contraseña) o inicio de sesión.

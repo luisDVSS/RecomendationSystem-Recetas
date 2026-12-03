@@ -64,6 +64,7 @@ export interface VecinoSimilitud {
   personalidad: string;
   iniciales: string;
   avatarColor: string;
+  similitudBruta: number;
   similitud: number;
   promedio: number;
   itemsEnComun: number;
@@ -83,6 +84,8 @@ export interface AporteVecino {
 export interface TrazaPrediccion {
   recetaId: string;
   promedioUsuario: number;
+  promedioGlobal: number;
+  numCalificaciones: number;
   aportes: AporteVecino[];
   numerador: number;
   denominador: number;

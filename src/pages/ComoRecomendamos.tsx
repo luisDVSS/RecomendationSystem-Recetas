@@ -1,16 +1,21 @@
-import { Calculator, Layers, Sparkles, Table2, Users } from "lucide-react";
+import { Calculator, Info, Layers, Sparkles, Table2, Users } from "lucide-react";
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { useEatTeam } from "../context/EatTeamContext";
+import { useEatTeam } from "../context/useEatTeam";
 import { RECIPES, SIM_USERS } from "../data/catalog";
-import { calcularPromedioUsuario } from "../lib/recommender";
+import {
+  BETA_PROMEDIO,
+  MIN_ITEMS_COMUN,
+  N_SIGNIFICANCIA,
+  calcularPromedioAjustado,
+} from "../lib/recommender";
 
 /**
  * Módulo didáctico "¿Cómo te recomendamos?"
  * Muestra en vivo:
  *  a) Matriz de calificaciones usuarios × recetas (heatmap con celdas vacías visibles)
- *  b) Promedio r̄ de cada usuario y matriz centrada (r - r̄)
- *  c) Similitud del coseno ajustado con todos los usuarios (barras -1 a 1, k vecinos marcados)
+ *  b) Promedio ajustado r̄ de cada usuario y matriz centrada (r - r̄)
+ *  c) Similitud del coseno ajustado con todos los usuarios (barras -1 a 1, k vecinos y usados en p)
  *  d) Paso a paso numérico de la predicción p(u, i) para cualquier receta recomendada
  *  e) Etapas de arranque en frío e híbrido
  */
@@ -21,6 +26,8 @@ export default function ComoRecomendamos() {
     setKVecinos,
     etapa,
     promedioUsuario,
+    promedioGlobal,
+    avisoColaborativo,
     vecinos,
     recomendaciones,
     calificacionesEfectivas,
@@ -29,7 +36,11 @@ export default function ComoRecomendamos() {
   const [modoMatriz, setModoMatriz] = useState<"bruta" | "centrada">("bruta");
   const [recetaElegidaId, setRecetaElegidaId] = useState<string>("");
 
-  // Recetas visibles en la matriz: priorizamos las calificadas por el usuario + las 18 primeras
+  const valoresUsuario = Object.values(calificacionesEfectivas);
+  const sumaUsuario = valoresUsuario.reduce((acc, v) => acc + v, 0);
+  const numCalifUsuario = valoresUsuario.length;
+
+  // Recetas visibles en la matriz: priorizamos las calificadas por el usuario
   const columnasMatriz = useMemo(() => {
     const calificadas = new Set(Object.keys(calificacionesEfectivas));
     const ordenadas = [...RECIPES].sort((a, b) => {
@@ -45,7 +56,7 @@ export default function ComoRecomendamos() {
       id: u.id,
       nombre: u.nombre,
       subtitulo: u.personalidad,
-      promedio: calcularPromedioUsuario(u.calificaciones),
+      promedio: calcularPromedioAjustado(u.calificaciones, promedioGlobal),
       calificaciones: u.calificaciones,
       esActual: false,
     }));
@@ -60,13 +71,18 @@ export default function ComoRecomendamos() {
     };
 
     return [actual, ...filas];
-  }, [usuario, promedioUsuario, calificacionesEfectivas]);
+  }, [usuario, promedioUsuario, promedioGlobal, calificacionesEfectivas]);
 
   const recomendacionActiva = useMemo(() => {
     if (recomendaciones.length === 0) return null;
     const encontrada = recomendaciones.find((r) => r.receta.id === recetaElegidaId);
     return encontrada ?? recomendaciones[0];
   }, [recomendaciones, recetaElegidaId]);
+
+  const usadosEnPrediccion = useMemo(() => {
+    if (!recomendacionActiva) return new Set<string>();
+    return new Set(recomendacionActiva.traza.aportes.map((a) => a.userId));
+  }, [recomendacionActiva]);
 
   const colorCelda = (valor: number | undefined, promedio: number) => {
     if (valor === undefined) return "transparent";
@@ -113,7 +129,7 @@ export default function ComoRecomendamos() {
           </article>
 
           <article className={`card stage-card${etapa === "transicion" ? " is-active" : ""}`}>
-            <span className="stage-badge">1–2 calificaciones</span>
+            <span className="stage-badge">1–2 calificaciones o sin vecinos</span>
             <h3>2. Transición híbrida</h3>
             <p className="muted-sm">
               Mezcla contenido (categorías y vistas) con las primeras similitudes colaborativas.
@@ -121,13 +137,39 @@ export default function ComoRecomendamos() {
           </article>
 
           <article className={`card stage-card${etapa === "colaborativo" ? " is-active" : ""}`}>
-            <span className="stage-badge">3+ calificaciones</span>
+            <span className="stage-badge">3+ calificaciones y ≥1 vecino</span>
             <h3>3. Coseno ajustado</h3>
             <p className="muted-sm">
               Domina el filtrado colaborativo usuario-usuario con los k = {kVecinos} vecinos
               más cercanos; las categorías solo desempatan.
             </p>
           </article>
+        </div>
+
+        {/* Fórmula del promedio ajustado */}
+        <div className="card module-block">
+          <div className="section-head-row" style={{ marginBottom: "0.75rem" }}>
+            <div>
+              <span className="eyebrow">
+                <Info size={14} aria-hidden="true" />
+                Promedio suavizado
+              </span>
+              <h2>Tu promedio ajustado (r̄_u)</h2>
+            </div>
+          </div>
+          <div className="formula-box">
+            <code>
+              r̄_u = (Σ r_ui + β·C) / (n + β)
+              {numCalifUsuario > 0
+                ? ` = (${sumaUsuario} + ${BETA_PROMEDIO}·${promedioGlobal.toFixed(2)}) / (${numCalifUsuario} + ${BETA_PROMEDIO}) = ${promedioUsuario.toFixed(2)}`
+                : `  (C = ${promedioGlobal.toFixed(2)}, β = ${BETA_PROMEDIO})`}
+            </code>
+          </div>
+          <p className="muted-sm" style={{ marginTop: "0.7rem" }}>
+            Acercar r̄ hacia la media global C = {promedioGlobal.toFixed(2)} (con peso β ={" "}
+            {BETA_PROMEDIO}) evita que varias calificaciones iguales (como tres 5★) den 0/0
+            en el coseno ajustado; conforme calificas más platillos, domina tu propio promedio.
+          </p>
         </div>
 
         {/* c) Similitud del usuario actual con todos los demás */}
@@ -138,10 +180,12 @@ export default function ComoRecomendamos() {
                 <Users size={14} aria-hidden="true" />
                 Similitud usuario-usuario
               </span>
-              <h2>Tu similitud con los 12 comensales</h2>
+              <h2>Tu similitud con los {SIM_USERS.length} comensales</h2>
               <p className="muted-sm">
-                Valores entre −1 (gustos opuestos) y +1 (gustos idénticos), centrados por el
-                promedio de cada persona.
+                Se requieren ≥{MIN_ITEMS_COMUN} recetas en común; la similitud se pondera
+                por min(n, {N_SIGNIFICANCIA}) / {N_SIGNIFICANCIA}. Top k = los k más
+                parecidos en general; para cada receta se usan los k más parecidos que sí la
+                calificaron.
               </p>
             </div>
 
@@ -157,7 +201,14 @@ export default function ComoRecomendamos() {
             </label>
           </div>
 
-          {Object.keys(calificacionesEfectivas).length === 0 ? (
+          {avisoColaborativo && (
+            <div className="collab-notice" role="status">
+              <Info size={16} aria-hidden="true" />
+              <span>{avisoColaborativo}</span>
+            </div>
+          )}
+
+          {numCalifUsuario === 0 ? (
             <div className="empty-state">
               <p className="muted-sm">
                 Aún estás en arranque en frío (0 calificaciones).{" "}
@@ -170,8 +221,12 @@ export default function ComoRecomendamos() {
               {vecinos.map((v) => {
                 const anchoPct = Math.abs(v.similitud) * 50;
                 const esPos = v.similitud >= 0;
+                const usado = usadosEnPrediccion.has(v.userId);
                 return (
-                  <div key={v.userId} className={`sim-row${v.esTopK ? " is-topk" : ""}`}>
+                  <div
+                    key={v.userId}
+                    className={`sim-row${v.esTopK ? " is-topk" : ""}${usado ? " is-used" : ""}`}
+                  >
                     <div className="sim-user">
                       <span
                         className="sim-avatar"
@@ -183,7 +238,8 @@ export default function ComoRecomendamos() {
                       <div>
                         <strong>{v.nombre}</strong>
                         <span className="muted-xs">
-                          {v.personalidad} · {v.itemsEnComun} en común
+                          {v.personalidad} · {v.itemsEnComun} en común · bruta{" "}
+                          {v.similitudBruta.toFixed(2)}
                         </span>
                       </div>
                     </div>
@@ -202,6 +258,7 @@ export default function ComoRecomendamos() {
                     <div className="sim-val">
                       <span>{v.similitud.toFixed(3)}</span>
                       {v.esTopK && <span className="topk-badge">Top k</span>}
+                      {usado && <span className="used-badge">Usado en p(u,i)</span>}
                     </div>
                   </div>
                 );
@@ -256,7 +313,7 @@ export default function ComoRecomendamos() {
             ) : (
               <div className="trace-wrap">
                 <p className="muted-sm">
-                  Tu promedio actual es{" "}
+                  Tu promedio ajustado actual es{" "}
                   <strong>r̄_u = {recomendacionActiva.traza.promedioUsuario.toFixed(2)}</strong>.
                   Vecinos seleccionados (sim &gt; 0) que calificaron{" "}
                   <strong>{recomendacionActiva.receta.titulo}</strong>:
@@ -269,7 +326,7 @@ export default function ComoRecomendamos() {
                         <th>Vecino v</th>
                         <th>sim(u, v)</th>
                         <th>r_vi</th>
-                        <th>r̄_v</th>
+                        <th>r̄_v (ajustado)</th>
                         <th>r_vi − r̄_v</th>
                         <th>sim · (r_vi − r̄_v)</th>
                       </tr>
@@ -281,8 +338,16 @@ export default function ComoRecomendamos() {
                           <td>{a.similitud.toFixed(3)}</td>
                           <td>{a.calificacionVecino}</td>
                           <td>{a.promedioVecino.toFixed(2)}</td>
-                          <td>{a.diferenciaCentrada >= 0 ? `+${a.diferenciaCentrada.toFixed(2)}` : a.diferenciaCentrada.toFixed(2)}</td>
-                          <td>{a.productoPonderado >= 0 ? `+${a.productoPonderado.toFixed(3)}` : a.productoPonderado.toFixed(3)}</td>
+                          <td>
+                            {a.diferenciaCentrada >= 0
+                              ? `+${a.diferenciaCentrada.toFixed(2)}`
+                              : a.diferenciaCentrada.toFixed(2)}
+                          </td>
+                          <td>
+                            {a.productoPonderado >= 0
+                              ? `+${a.productoPonderado.toFixed(3)}`
+                              : a.productoPonderado.toFixed(3)}
+                          </td>
                         </tr>
                       ))}
                     </tbody>
@@ -315,7 +380,7 @@ export default function ComoRecomendamos() {
               <h2>
                 {modoMatriz === "bruta"
                   ? "Matriz de calificaciones (1–5)"
-                  : "Matriz centrada (r − r̄)"}
+                  : "Matriz centrada (r − r̄ ajustado)"}
               </h2>
               <p className="muted-sm">
                 Las celdas vacías muestran ítems aún no calificados. Mostrando 22 recetas
@@ -347,7 +412,7 @@ export default function ComoRecomendamos() {
               <thead>
                 <tr>
                   <th className="sticky-col">Usuario</th>
-                  <th>r̄</th>
+                  <th>r̄ (ajustado)</th>
                   {columnasMatriz.map((r) => (
                     <th key={r.id} title={r.titulo}>
                       <Link to={`/receta/${r.id}`}>{r.id.toUpperCase()}</Link>

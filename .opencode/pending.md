@@ -15,3 +15,4 @@
 - [x] Fase 6 · Páginas completas (`Inicio.tsx`, `Explorar.tsx`, `RecetaDetalle.tsx`, `Perfil.tsx`, `AcercaDe.tsx`, `RecipeCard.tsx`, `RecipeImage.tsx`, `RatingStars.tsx`)
 - [x] Fase 7 · Módulo didáctico (`src/pages/ComoRecomendamos.tsx`: heatmap, matriz centrada, barras de similitud, paso a paso numérico y etapas)
 - [x] Fase final · Hoja de presentación imprimible con QR (`src/pages/Presentacion.tsx`) y `README.md`
+- [x] Auditoría y correcciones · Bucle infinito en detalle, promedio ajustado (Opción A), mínimo de ítems en común + ponderación, ruido realista en `simUsers.json`, 58 imágenes únicas verificadas, QR local con profesor Alan David Ramírez Noriega, onboarding obligatorio y 0 warnings de lint

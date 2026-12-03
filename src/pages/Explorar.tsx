@@ -5,7 +5,7 @@ import { ALL_CATEGORIES, RECIPES } from "../data/catalog";
 import type { Dificultad } from "../types/eatteam";
 
 /**
- * Página de exploración: catálogo completo de 58 recetas con búsqueda
+ * Página de exploración: catálogo completo de recetas con búsqueda
  * y filtros por categoría, tiempo máximo, dificultad y calorías.
  */
 export default function Explorar() {

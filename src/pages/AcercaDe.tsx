@@ -1,5 +1,6 @@
 import { BookOpen, GraduationCap, Sparkles } from "lucide-react";
 import { Link } from "react-router-dom";
+import { RECIPES, SIM_USERS } from "../data/catalog";
 
 const INTEGRANTES = [
   {
@@ -72,8 +73,8 @@ export default function AcercaDe() {
             <Sparkles size={20} aria-hidden="true" />
             <h3>¿Qué incluye la simulación?</h3>
             <ul className="about-list">
-              <li>58 recetas internacionales reales con categorías, ingredientes y pasos.</li>
-              <li>12 comensales simulados con personalidades contrastantes.</li>
+              <li>{RECIPES.length} recetas internacionales reales con categorías, ingredientes y pasos.</li>
+              <li>{SIM_USERS.length} comensales simulados con personalidades contrastantes.</li>
               <li>Motor híbrido por etapas implementado desde cero sin librerías externas.</li>
               <li>Módulo didáctico interactivo con matriz, similitudes y fórmula paso a paso.</li>
             </ul>

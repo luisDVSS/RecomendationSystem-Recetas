@@ -8,10 +8,19 @@
  *     p(u, i) = r̄_u + Σ_v sim(u, v)·(r_vi - r̄_v) / Σ_v |sim(u, v)|
  *   usando los k vecinos más similares (k = 5 por defecto) con sim(u, v) > 0.
  *
+ * Variantes implementadas para robustez práctica:
+ *   1. Promedio ajustado (suavizado bayesiano hacia la media global C con β = 2):
+ *      r̄_u = (Σ r_ui + β·C) / (n + β).
+ *      Se usa para todos los usuarios (activo y simulados) y evita que calificaciones
+ *      sin variación (p. ej. tres 5★ seguidas) produzcan división 0/0.
+ *   2. Umbral mínimo de ítems en común (MIN_ITEMS_COMUN = 2) y ponderación por
+ *      significancia: sim = simBruta · min(n, 4) / 4, para evitar similitudes
+ *      extremas (±1) con apenas 1 o 2 platillos compartidos.
+ *
  * Estrategia híbrida por etapas:
  *   - 0 calificaciones ("arranque-en-frio"): categorías del onboarding + popularidad bayesiana.
- *   - 1–2 calificaciones ("transicion"): mezcla equilibrada de contenido y colaborativo.
- *   - 3+ calificaciones ("colaborativo"): domina el coseno ajustado; categorías desempatan o rellenan.
+ *   - 1–2 calificaciones o sin vecinos positivos ("transicion"): mezcla contenido y colaborativo.
+ *   - 3+ calificaciones y ≥1 vecino positivo ("colaborativo"): domina el coseno ajustado.
  */
 
 import type {
@@ -34,6 +43,13 @@ export interface OpcionesRecomendador {
 const DEFAULT_K = 5;
 const DEFAULT_M_BAYES = 4;
 
+/** Peso del suavizado hacia el promedio global C en el cálculo de r̄. */
+export const BETA_PROMEDIO = 2;
+/** Mínimo de recetas calificadas en común para calcular similitud no nula. */
+export const MIN_ITEMS_COMUN = 2;
+/** Cantidad de ítems compartidos a partir de la cual la similitud tiene peso completo. */
+export const N_SIGNIFICANCIA = 4;
+
 /**
  * Construye el mapa de calificaciones efectivas de un usuario:
  * - Si tiene calificación explícita (1–5 estrellas), esa tiene prioridad.
@@ -54,7 +70,7 @@ export function obtenerCalificacionesEfectivas(usuario: {
 }
 
 /**
- * Calcula el promedio de calificaciones r̄_u de un usuario.
+ * Calcula el promedio simple de calificaciones de un usuario.
  * Si no tiene calificaciones, devuelve 0.
  */
 export function calcularPromedioUsuario(calificaciones: Record<string, number>): number {
@@ -65,12 +81,47 @@ export function calcularPromedioUsuario(calificaciones: Record<string, number>):
 }
 
 /**
- * Devuelve la matriz centrada (r_ui - r̄_u) para un conjunto de calificaciones.
+ * Calcula el promedio global C sobre todas las calificaciones de los usuarios
+ * simulados. Si no hay calificaciones, devuelve 3.5.
+ */
+export function calcularPromedioGlobal(
+  usuarios: Array<{ calificaciones: Record<string, number> }>
+): number {
+  let suma = 0;
+  let total = 0;
+  for (const u of usuarios) {
+    for (const valor of Object.values(u.calificaciones)) {
+      suma += valor;
+      total += 1;
+    }
+  }
+  return total > 0 ? suma / total : 3.5;
+}
+
+/**
+ * Calcula el promedio ajustado r̄_u = (Σ r_ui + β·C) / (n + β).
+ * Suaviza hacia la media global C cuando hay pocas calificaciones y evita
+ * que calificaciones constantes (p.ej. solo 5★) anulen el centrado.
+ */
+export function calcularPromedioAjustado(
+  calificaciones: Record<string, number>,
+  promedioGlobal: number,
+  beta: number = BETA_PROMEDIO
+): number {
+  const valores = Object.values(calificaciones);
+  const n = valores.length;
+  if (n === 0) return promedioGlobal;
+  const suma = valores.reduce((acc, v) => acc + v, 0);
+  return (suma + beta * promedioGlobal) / (n + beta);
+}
+
+/**
+ * Devuelve las calificaciones centradas (r_ui - r̄_u) respecto al promedio indicado.
  */
 export function centrarCalificaciones(
-  calificaciones: Record<string, number>
+  calificaciones: Record<string, number>,
+  promedio: number
 ): Record<string, number> {
-  const promedio = calcularPromedioUsuario(calificaciones);
   const centradas: Record<string, number> = {};
   for (const [id, valor] of Object.entries(calificaciones)) {
     centradas[id] = valor - promedio;
@@ -79,8 +130,8 @@ export function centrarCalificaciones(
 }
 
 /**
- * Calcula el promedio bayesiano de cada receta usando las calificaciones
- * de los usuarios simulados (más las del usuario activo si las tiene).
+ * Calcula el promedio bayesiano de cada receta usando exclusivamente las
+ * calificaciones de los usuarios simulados que se le pasan.
  *
  * Fórmula: B(i) = (v_i / (v_i + m)) * R_i + (m / (v_i + m)) * C
  * donde C es el promedio global y m es el umbral mínimo de votos.
@@ -122,17 +173,17 @@ export function calcularPopularidadBayesiana(
 }
 
 /**
- * Similitud del coseno ajustado entre dos usuarios u y v:
- *   sim(u, v) = Σ_i (r_ui - r̄_u)(r_vi - r̄_v) / ( √Σ_i (r_ui - r̄_u)² · √Σ_i (r_vi - r̄_v)² )
- * sobre los ítems i calificados por ambos usuarios.
+ * Similitud del coseno ajustado entre dos usuarios u y v usando promedios ajustados:
+ *   simBruta(u, v) = Σ_i (r_ui - r̄_u)(r_vi - r̄_v) / ( √Σ_i (r_ui - r̄_u)² · √Σ_i (r_vi - r̄_v)² )
+ * Requiere al menos MIN_ITEMS_COMUN recetas compartidas y aplica ponderación por
+ * significancia: sim = simBruta · min(n, N_SIGNIFICANCIA) / N_SIGNIFICANCIA.
  */
 export function calcularSimilitudCosenoAjustado(
   califU: Record<string, number>,
-  califV: Record<string, number>
-): { similitud: number; itemsEnComun: number } {
-  const promU = calcularPromedioUsuario(califU);
-  const promV = calcularPromedioUsuario(califV);
-
+  califV: Record<string, number>,
+  promU: number,
+  promV: number
+): { similitudBruta: number; similitud: number; itemsEnComun: number } {
   let numerador = 0;
   let sumaCuadradosU = 0;
   let sumaCuadradosV = 0;
@@ -150,17 +201,20 @@ export function calcularSimilitudCosenoAjustado(
     itemsEnComun += 1;
   }
 
-  if (itemsEnComun === 0) {
-    return { similitud: 0, itemsEnComun: 0 };
+  if (itemsEnComun < MIN_ITEMS_COMUN) {
+    return { similitudBruta: 0, similitud: 0, itemsEnComun };
   }
 
   const denominador = Math.sqrt(sumaCuadradosU) * Math.sqrt(sumaCuadradosV);
   if (denominador === 0) {
-    return { similitud: 0, itemsEnComun };
+    return { similitudBruta: 0, similitud: 0, itemsEnComun };
   }
 
+  const similitudBruta = numerador / denominador;
+  const factorSignificancia = Math.min(itemsEnComun, N_SIGNIFICANCIA) / N_SIGNIFICANCIA;
   return {
-    similitud: numerador / denominador,
+    similitudBruta,
+    similitud: similitudBruta * factorSignificancia,
     itemsEnComun,
   };
 }
@@ -171,13 +225,18 @@ export function calcularSimilitudCosenoAjustado(
  */
 export function calcularVecinosSimilares(
   califUsuario: Record<string, number>,
+  promUsuario: number,
   simUsers: UsuarioSimulado[],
+  promedioGlobal: number,
   k: number = DEFAULT_K
 ): VecinoSimilitud[] {
   const lista = simUsers.map((simUser) => {
-    const { similitud, itemsEnComun } = calcularSimilitudCosenoAjustado(
+    const promVecino = calcularPromedioAjustado(simUser.calificaciones, promedioGlobal);
+    const { similitudBruta, similitud, itemsEnComun } = calcularSimilitudCosenoAjustado(
       califUsuario,
-      simUser.calificaciones
+      simUser.calificaciones,
+      promUsuario,
+      promVecino
     );
     return {
       userId: simUser.id,
@@ -185,8 +244,9 @@ export function calcularVecinosSimilares(
       personalidad: simUser.personalidad,
       iniciales: simUser.iniciales,
       avatarColor: simUser.avatarColor,
+      similitudBruta,
       similitud,
-      promedio: calcularPromedioUsuario(simUser.calificaciones),
+      promedio: promVecino,
       itemsEnComun,
       esTopK: false,
     };
@@ -208,7 +268,7 @@ export function calcularVecinosSimilares(
 /**
  * Calcula el puntaje de contenido (0 a 5) para una receta según:
  * - Categorías elegidas en el onboarding
- * - Categorías de las recetas vistas (señal implícita)
+ * - Categorías de las últimas 10 recetas vistas (señal implícita acotada)
  * - Preferencias opcionales (vegetariano, menos de 30 min)
  */
 export function calcularPuntajeContenido(
@@ -223,8 +283,8 @@ export function calcularPuntajeContenido(
     pesoCategoria[cat] = (pesoCategoria[cat] ?? 0) + 2;
   }
 
-  // Señal implícita: ver una receta suma +0.6 a sus categorías
-  for (const vistaId of usuario.vistas) {
+  // Señal implícita acotada a las últimas 10 vistas para no opacar el onboarding
+  for (const vistaId of usuario.vistas.slice(-10)) {
     const rec = recetaPorId[vistaId];
     if (!rec) continue;
     for (const cat of rec.categorias) {
@@ -265,11 +325,15 @@ export function calcularPuntajeContenido(
 }
 
 /**
- * Determina la etapa del motor híbrido según la cantidad de calificaciones efectivas.
+ * Determina la etapa del motor híbrido según la cantidad de calificaciones
+ * efectivas y si existen vecinos con similitud positiva.
  */
-export function determinarEtapa(numCalificaciones: number): EtapaHibrida {
+export function determinarEtapa(
+  numCalificaciones: number,
+  hayVecinoPositivo: boolean
+): EtapaHibrida {
   if (numCalificaciones === 0) return "arranque-en-frio";
-  if (numCalificaciones <= 2) return "transicion";
+  if (numCalificaciones <= 2 || !hayVecinoPositivo) return "transicion";
   return "colaborativo";
 }
 
@@ -349,6 +413,8 @@ export function generarRecomendaciones(
 ): {
   etapa: EtapaHibrida;
   promedioUsuario: number;
+  promedioGlobal: number;
+  avisoColaborativo: string | null;
   vecinos: VecinoSimilitud[];
   recomendaciones: Recomendacion[];
 } {
@@ -358,15 +424,27 @@ export function generarRecomendaciones(
 
   const califEfectivas = obtenerCalificacionesEfectivas(usuario);
   const numCalificaciones = Object.keys(califEfectivas).length;
-  const etapa = determinarEtapa(numCalificaciones);
-  const promedioUsuario = calcularPromedioUsuario(califEfectivas);
+  const promedioGlobal = calcularPromedioGlobal(simUsers);
+  const promedioUsuario =
+    numCalificaciones > 0
+      ? calcularPromedioAjustado(califEfectivas, promedioGlobal)
+      : 0;
 
   const recetaPorId = Object.fromEntries(recetas.map((r) => [r.id, r]));
   const simUsersPorId = Object.fromEntries(simUsers.map((u) => [u.id, u]));
 
   const popularidad = calcularPopularidadBayesiana(recetas, simUsers, mBayes);
   const vecinos =
-    numCalificaciones > 0 ? calcularVecinosSimilares(califEfectivas, simUsers, k) : [];
+    numCalificaciones > 0
+      ? calcularVecinosSimilares(califEfectivas, promedioUsuario, simUsers, promedioGlobal, k)
+      : [];
+
+  const hayVecinoPositivo = vecinos.some((v) => v.similitud > 0);
+  const etapa = determinarEtapa(numCalificaciones, hayVecinoPositivo);
+  const avisoColaborativo =
+    numCalificaciones >= 1 && !hayVecinoPositivo
+      ? "Aún no hay comensales con al menos 2 recetas en común y gustos parecidos; califica más recetas, incluidas algunas que no te gusten."
+      : null;
 
   const candidatas = recetas.filter((r) => !(r.id in califEfectivas));
 
@@ -392,7 +470,7 @@ export function generarRecomendaciones(
       const baseColab = prediccion ?? pop;
       puntajeFinal = baseColab * 0.5 + contenido * 0.35 + pop * 0.15;
     } else {
-      // 3+ calificaciones: domina el colaborativo (80%), contenido/popularidad desempatan (20%)
+      // 3+ calificaciones con vecinos positivos: domina el colaborativo (80%)
       const baseColab = prediccion ?? pop * 0.9;
       puntajeFinal = baseColab * 0.8 + contenido * 0.12 + pop * 0.08;
     }
@@ -402,6 +480,8 @@ export function generarRecomendaciones(
     const traza: TrazaPrediccion = {
       recetaId: receta.id,
       promedioUsuario,
+      promedioGlobal,
+      numCalificaciones,
       aportes,
       numerador,
       denominador,
@@ -427,6 +507,8 @@ export function generarRecomendaciones(
   return {
     etapa,
     promedioUsuario,
+    promedioGlobal,
+    avisoColaborativo,
     vecinos,
     recomendaciones: evaluadas.slice(0, limite),
   };

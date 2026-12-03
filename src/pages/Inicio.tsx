@@ -1,8 +1,8 @@
-import { ArrowRight, Flame, Sparkles, Star } from "lucide-react";
+import { ArrowRight, Flame, Info, Sparkles, Star } from "lucide-react";
 import { useMemo } from "react";
 import { Link } from "react-router-dom";
 import { RecipeCard } from "../components/ui/RecipeCard";
-import { useEatTeam } from "../context/EatTeamContext";
+import { useEatTeam } from "../context/useEatTeam";
 import { RECIPE_BY_ID, RECIPES } from "../data/catalog";
 import { recomendarSimilares } from "../lib/recommender";
 
@@ -23,6 +23,7 @@ export default function Inicio() {
   const {
     usuario,
     etapa,
+    avisoColaborativo,
     recomendaciones,
     popularidad,
     calificacionesEfectivas,
@@ -85,7 +86,7 @@ export default function Inicio() {
               {usuario ? (
                 <>
                   <Link to="/explorar" className="btn btn--dark">
-                    Explorar 58 recetas
+                    Explorar {RECIPES.length} recetas
                   </Link>
                   <Link to="/como-recomendamos" className="btn btn--ghost">
                     Ver cómo te recomendamos
@@ -155,6 +156,13 @@ export default function Inicio() {
               <ArrowRight size={15} aria-hidden="true" />
             </Link>
           </div>
+
+          {usuario && avisoColaborativo && (
+            <div className="collab-notice" role="status">
+              <Info size={16} aria-hidden="true" />
+              <span>{avisoColaborativo}</span>
+            </div>
+          )}
 
           <div className="recipe-grid">
             {recomendadasTop.map((item) => (

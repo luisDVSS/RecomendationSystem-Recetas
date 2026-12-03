@@ -1,21 +1,36 @@
 import { Printer } from "lucide-react";
-import { useState } from "react";
+import QRCode from "qrcode";
+import { useEffect, useState } from "react";
 
 /**
  * Hoja de presentación imprimible a PDF (Fase Final).
- * Incluye todos los datos institucionales, integrantes, enlace al sitio y código QR.
+ * Incluye todos los datos institucionales, integrantes, enlace al sitio y código QR local.
  */
 export default function Presentacion() {
   const defaultUrl =
-    typeof window !== "undefined" ? window.location.origin : "https://eatteam.netlify.app";
+    import.meta.env.VITE_PUBLIC_URL ??
+    (typeof window !== "undefined"
+      ? `${window.location.origin}${import.meta.env.BASE_URL}`
+      : "https://eatteam.netlify.app/");
 
-  const [profesor, setProfesor] = useState("M.C. / Profesor de la materia");
+  const [profesor, setProfesor] = useState("Alan David Ramírez Noriega");
   const [urlSitio, setUrlSitio] = useState(defaultUrl);
   const [fecha, setFecha] = useState("Diciembre de 2026");
+  const [qrDataUrl, setQrDataUrl] = useState<string>("");
 
-  const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=170x170&data=${encodeURIComponent(
-    urlSitio
-  )}`;
+  useEffect(() => {
+    let cancelado = false;
+    QRCode.toDataURL(urlSitio || defaultUrl, { width: 340, margin: 1 })
+      .then((dataUrl) => {
+        if (!cancelado) setQrDataUrl(dataUrl);
+      })
+      .catch(() => {
+        if (!cancelado) setQrDataUrl("");
+      });
+    return () => {
+      cancelado = true;
+    };
+  }, [urlSitio, defaultUrl]);
 
   return (
     <section className="section">
@@ -67,7 +82,7 @@ export default function Presentacion() {
           <div className="cover-divider" />
 
           <div className="cover-main">
-            <span className="eyebrow">Sistemas para la Toma de Decisiones · Grupo 401</span>
+            <span className="eyebrow">Sistemas para la Toma de Decisiones · Grupo 301</span>
             <h1>Tarea 12. Implementación de un sistema de recomendación simulado</h1>
             <p className="cover-project">
               Proyecto web: <strong>EatTeam</strong> — Recomendador de recetas del mundo
@@ -92,12 +107,14 @@ export default function Presentacion() {
             </div>
 
             <div className="cover-qr-box">
-              <img
-                src={qrUrl}
-                alt={`Código QR para acceder a ${urlSitio}`}
-                width={170}
-                height={170}
-              />
+              {qrDataUrl && (
+                <img
+                  src={qrDataUrl}
+                  alt={`Código QR para acceder a ${urlSitio}`}
+                  width={170}
+                  height={170}
+                />
+              )}
               <span>Escanea para abrir EatTeam</span>
               <a href={urlSitio} target="_blank" rel="noreferrer">
                 {urlSitio}
