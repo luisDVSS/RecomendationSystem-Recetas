@@ -1,6 +1,6 @@
 # EatTeam · Sistema de Recomendación de Recetas
 
-Proyecto universitario para la **Tarea 12: Implementación de un sistema de recomendación simulado** de la materia *Sistemas para la Toma de Decisiones* (Licenciatura en Ingeniería de Software, Facultad de Ingeniería Mochis, UAS · Grupo 301).
+Proyecto universitario para la **Tarea 12: Implementación de un sistema de recomendación simulado** de la materia *Sistemas para la Toma de Decisiones* (Licenciatura en Ingeniería de Software, Facultad de Ingeniería Mochis, UAS · Grupo 401).
 
 **Equipo:**
 - Díaz Mondaca José Luis

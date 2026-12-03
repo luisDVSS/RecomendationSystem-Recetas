@@ -59,7 +59,7 @@ export default function AcercaDe() {
                 <strong>Carrera:</strong> Licenciatura en Ingeniería de Software
               </li>
               <li>
-                <strong>Materia:</strong> Sistemas para la Toma de Decisiones · Grupo 301
+                <strong>Materia:</strong> Sistemas para la Toma de Decisiones · Grupo 401
               </li>
               <li>
                 <strong>Actividad:</strong> Tarea 12 · Implementación de un sistema de
@@ -90,7 +90,7 @@ export default function AcercaDe() {
 
         <div className="page-head" style={{ marginTop: "48px" }}>
           <span className="eyebrow">Equipo</span>
-          <h2>Integrantes del Grupo 301</h2>
+          <h2>Integrantes del Grupo 401</h2>
         </div>
 
         <div className="team-grid">

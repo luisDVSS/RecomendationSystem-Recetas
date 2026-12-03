@@ -48,7 +48,7 @@ export default function Footer() {
         </div>
 
         <div className="footer-bottom">
-          <span>© {YEAR} EatTeam · Grupo 301</span>
+          <span>© {YEAR} EatTeam · Grupo 401</span>
           <span>Facultad de Ingeniería Mochis · Universidad Autónoma de Sinaloa</span>
         </div>
       </div>

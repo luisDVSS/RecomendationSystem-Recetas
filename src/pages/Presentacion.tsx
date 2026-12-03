@@ -67,7 +67,7 @@ export default function Presentacion() {
           <div className="cover-divider" />
 
           <div className="cover-main">
-            <span className="eyebrow">Sistemas para la Toma de Decisiones · Grupo 301</span>
+            <span className="eyebrow">Sistemas para la Toma de Decisiones · Grupo 401</span>
             <h1>Tarea 12. Implementación de un sistema de recomendación simulado</h1>
             <p className="cover-project">
               Proyecto web: <strong>EatTeam</strong> — Recomendador de recetas del mundo

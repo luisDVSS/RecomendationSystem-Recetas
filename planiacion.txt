@@ -1,7 +1,7 @@
 Vas a construir de principio a fin un sitio web universitario. Trabaja por fases, y al terminar cada fase dime qué hiciste antes de seguir.
 
 # CONTEXTO
-Tarea 12 "Implementación de un sistema de recomendación simulado" de la materia Sistemas para la Toma de Decisiones (Licenciatura en Ingeniería de Software, Facultad de Ingeniería Mochis, UAS, Grupo 301).
+Tarea 12 "Implementación de un sistema de recomendación simulado" de la materia Sistemas para la Toma de Decisiones (Licenciatura en Ingeniería de Software, Facultad de Ingeniería Mochis, UAS, Grupo 401).
 Temática: RECETAS DE COCINA (mezcla internacional).
 Nombre del sitio: **EatTeam** (juego de palabras con "eat 'em", "cómetelos").
 Equipo (va en la sección "Acerca de"):
@@ -91,7 +91,7 @@ Tipografía: serif editorial para títulos (Fraunces, Cormorant Garamond o Playf
 # FASE FINAL: DESPLIEGUE Y ENTREGA
 1. Publica el sitio en el hosting elegido y dame el **enlace público** funcionando. Verifica que el seed de datos esté cargado en producción.
 2. Pruébalo de punta a punta: registro → onboarding → recomendaciones iniciales → calificar 3 o más recetas → ver cómo cambian → revisar el módulo explicativo. Corrige lo que falle.
-3. Genera la **hoja de presentación** (HTML imprimible a PDF): UAS, Facultad de Ingeniería Mochis, Lic. en Ingeniería de Software, materia, profesor, "Tarea 12. Implementación de un sistema de recomendación simulado", integrantes, Grupo 301, fecha y el enlace al sitio (también como código QR).
+3. Genera la **hoja de presentación** (HTML imprimible a PDF): UAS, Facultad de Ingeniería Mochis, Lic. en Ingeniería de Software, materia, profesor, "Tarea 12. Implementación de un sistema de recomendación simulado", integrantes, Grupo 401, fecha y el enlace al sitio (también como código QR).
 4. Escribe un README con: cómo correrlo en local, cómo desplegarlo, estructura del proyecto y explicación del algoritmo.
 
 # REGLAS
