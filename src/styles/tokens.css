@@ -1,0 +1,55 @@
+/* ============================================================
+   EatTeam · Tokens de diseño
+   Paleta "Modern Boho / Organic Editorial"
+   ============================================================ */
+
+:root {
+  /* --- Paleta obligatoria --- */
+  --blanco-alabastro: #f4f1ea;
+  --lino-crudo: #e2d9c8;
+  --roble-dorado: #c5a376;
+  --arcilla-suave: #b88b72;
+  --laton-envejecido: #b0935b;
+  --carbon-tierra: #3a3b36;
+
+  /* --- Colores semánticos --- */
+  --bg: var(--blanco-alabastro);
+  --surface: var(--lino-crudo);
+  --surface-soft: #fbf8f2;
+  --accent: var(--roble-dorado);
+  --accent-strong: #b08a5c;
+  --accent-2: var(--arcilla-suave);
+  --brass: var(--laton-envejecido);
+  --ink: var(--carbon-tierra);
+  --ink-soft: #5c5d55;
+  --ink-faint: #8a8b80;
+  --line: rgba(58, 59, 54, 0.12);
+  --line-strong: rgba(58, 59, 54, 0.26);
+  --ok: #5f7a52;
+  --danger: #a44a3f;
+
+  /* --- Tipografía --- */
+  --font-display: "Fraunces", "Iowan Old Style", Georgia, "Times New Roman", serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* --- Radios (todo muy redondeado) --- */
+  --r-xs: 10px;
+  --r-sm: 16px;
+  --r-md: 24px;
+  --r-lg: 32px;
+  --r-xl: 44px;
+  --r-pill: 999px;
+
+  /* --- Sombras suaves y cálidas --- */
+  --shadow-sm: 0 2px 8px rgba(58, 59, 54, 0.06);
+  --shadow-md: 0 18px 40px -28px rgba(58, 59, 54, 0.45);
+  --shadow-lg: 0 32px 80px -40px rgba(58, 59, 54, 0.5);
+
+  /* --- Movimiento --- */
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --dur: 240ms;
+
+  /* --- Medidas --- */
+  --header-h: 74px;
+  --container: 1180px;
+}

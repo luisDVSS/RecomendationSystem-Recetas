@@ -1,0 +1,3 @@
+# Fallback de SPA para Netlify y hosts que respetan _redirects.
+# Cualquier ruta desconocida se sirve con la app, y el router decide qué mostrar.
+/*  /index.html  200

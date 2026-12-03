@@ -1,0 +1,1513 @@
+[
+  {
+    "id": "r01",
+    "titulo": "Tacos al Pastor Caseros",
+    "descripcion": "Tortillas de maíz con cerdo marinado en achiote, piña asada, cilantro y cebolla.",
+    "imagen": "https://www.themealdb.com/images/media/meals/uvuyxu1503067369.jpg",
+    "categorias": ["Mexicana", "Plato fuerte", "Picante", "Económica"],
+    "cocina": "Mexicana",
+    "tiempoMin": 40,
+    "dificultad": "Media",
+    "porciones": 4,
+    "calorias": 480,
+    "costoMxn": 135,
+    "ingredientes": [
+      "600 g de lomo de cerdo en láminas",
+      "40 g de pasta de achiote",
+      "2 chiles guajillos hidratados",
+      "120 g de piña en cubos",
+      "12 tortillas de maíz",
+      "Cilantro, cebolla blanca y limón"
+    ],
+    "pasos": [
+      "Licua el achiote, los chiles guajillos, ajo, vinagre y sal.",
+      "Marina la carne durante 25 minutos en la mezcla.",
+      "Asa la carne en sartén caliente junto con la piña hasta dorar.",
+      "Sirve en tortillas calientes con cilantro, cebolla y limón."
+    ]
+  },
+  {
+    "id": "r02",
+    "titulo": "Chilaquiles Rojos con Huevo",
+    "descripcion": "Totopos crujientes bañados en salsa roja tatemada, crema, queso fresco y huevo estrellado.",
+    "imagen": "https://www.themealdb.com/images/media/meals/wtsvxx1511296896.jpg",
+    "categorias": ["Mexicana", "Desayunos", "Picante", "Rápida", "Económica"],
+    "cocina": "Mexicana",
+    "tiempoMin": 20,
+    "dificultad": "Fácil",
+    "porciones": 2,
+    "calorias": 430,
+    "costoMxn": 75,
+    "ingredientes": [
+      "180 g de totopos de maíz",
+      "4 jitomates maduros",
+      "2 chiles serranos",
+      "2 huevos",
+      "80 g de queso fresco",
+      "Crema ácida y cebolla morada"
+    ],
+    "pasos": [
+      "Tatema los jitomates, los chiles y un diente de ajo.",
+      "Licua con un poco de agua y sal, luego fríe la salsa 5 minutos.",
+      "Mezcla los totopos con la salsa caliente sin dejar que se ablanden de más.",
+      "Corona con huevo estrellado, queso fresco, crema y cebolla."
+    ]
+  },
+  {
+    "id": "r03",
+    "titulo": "Enchiladas Verdes de Pollo",
+    "descripcion": "Tortillas rellenas de pollo deshebrado con salsa de tomate verde, crema y queso.",
+    "imagen": "https://www.themealdb.com/images/media/meals/qtuwxu1468233098.jpg",
+    "categorias": ["Mexicana", "Plato fuerte", "Picante", "Económica"],
+    "cocina": "Mexicana",
+    "tiempoMin": 35,
+    "dificultad": "Media",
+    "porciones": 4,
+    "calorias": 460,
+    "costoMxn": 120,
+    "ingredientes": [
+      "400 g de pechuga de pollo cocida y deshebrada",
+      "500 g de tomate verde",
+      "2 chiles serranos",
+      "12 tortillas de maíz",
+      "100 ml de crema",
+      "100 g de queso rallado"
+    ],
+    "pasos": [
+      "Hierve los tomates y chiles 8 minutos; licua con cilantro, ajo y sal.",
+      "Sofríe la salsa en una cacerola con un hilo de aceite.",
+      "Pasa las tortillas por aceite ligero, rellena con pollo y enrolla.",
+      "Baña con la salsa verde caliente, crema y queso."
+    ]
+  },
+  {
+    "id": "r04",
+    "titulo": "Pozole Rojo Tradicional",
+    "descripcion": "Caldo aromático de maíz cacahuazintle con chile ancho, pollo y guarnición fresca.",
+    "imagen": "https://www.themealdb.com/images/media/meals/wyxwsp1486979827.jpg",
+    "categorias": ["Mexicana", "Sopa", "Plato fuerte", "Picante"],
+    "cocina": "Mexicana",
+    "tiempoMin": 60,
+    "dificultad": "Media",
+    "porciones": 6,
+    "calorias": 390,
+    "costoMxn": 160,
+    "ingredientes": [
+      "700 g de maíz pozolero precocido",
+      "500 g de pollo deshebrado",
+      "3 chiles anchos",
+      "2 chiles guajillos",
+      "Lechuga, rábanos y orégano"
+    ],
+    "pasos": [
+      "Cuece el maíz con cebolla, ajo y laurel hasta que reviente.",
+      "Licua los chiles hidratados y cuela sobre el caldo.",
+      "Agrega el pollo y hierve 15 minutos más para integrar sabores.",
+      "Sirve con lechuga picada, rábanos, orégano y limón."
+    ]
+  },
+  {
+    "id": "r05",
+    "titulo": "Quesadillas de Flor de Calabaza",
+    "descripcion": "Tortillas recién hechas con queso Oaxaca fundido, flor de calabaza y epazote.",
+    "imagen": "https://www.themealdb.com/images/media/meals/uuyrrx1487327597.jpg",
+    "categorias": ["Mexicana", "Rápida", "Vegetariana", "Económica"],
+    "cocina": "Mexicana",
+    "tiempoMin": 15,
+    "dificultad": "Fácil",
+    "porciones": 2,
+    "calorias": 340,
+    "costoMxn": 65,
+    "ingredientes": [
+      "6 tortillas de maíz",
+      "1 manojo de flor de calabaza limpia",
+      "150 g de queso Oaxaca deshebrado",
+      "1 rama de epazote",
+      "1/4 de cebolla picada"
+    ],
+    "pasos": [
+      "Saltea la cebolla y la flor de calabaza 3 minutos con sal.",
+      "Coloca queso Oaxaca y el guiso sobre cada tortilla.",
+      "Añade una hoja de epazote y dobla por la mitad.",
+      "Dora en el comal hasta que el queso se funda por completo."
+    ]
+  },
+  {
+    "id": "r06",
+    "titulo": "Ceviche de Pescado Estilo Pacífico",
+    "descripcion": "Cubos de pescado blanco curtidos en limón con pepino, jitomate, cilantro y aguacate.",
+    "imagen": "https://www.themealdb.com/images/media/meals/1520084413.jpg",
+    "categorias": ["Mexicana", "Saludable", "Rápida", "Picante"],
+    "cocina": "Mexicana",
+    "tiempoMin": 25,
+    "dificultad": "Fácil",
+    "porciones": 4,
+    "calorias": 240,
+    "costoMxn": 140,
+    "ingredientes": [
+      "500 g de filete de pescado blanco en cubos",
+      "6 limones en jugo",
+      "1 pepino sin semillas",
+      "2 jitomates picados",
+      "1 chile serrano, cilantro y aguacate"
+    ],
+    "pasos": [
+      "Marina el pescado en el jugo de limón con sal durante 15 minutos.",
+      "Agrega pepino, jitomate, cebolla morada y chile serrano picados.",
+      "Mezcla con cilantro fresco y rectifica la sal.",
+      "Sirve frío con rebanadas de aguacate y tostadas."
+    ]
+  },
+  {
+    "id": "r07",
+    "titulo": "Spaghetti Carbonara Clásico",
+    "descripcion": "Pasta al dente emulsionada con yema de huevo, queso pecorino, pimienta negra y panceta.",
+    "imagen": "https://www.themealdb.com/images/media/meals/llcbn01574260722.jpg",
+    "categorias": ["Italiana", "Plato fuerte", "Rápida"],
+    "cocina": "Italiana",
+    "tiempoMin": 22,
+    "dificultad": "Media",
+    "porciones": 2,
+    "calorias": 560,
+    "costoMxn": 115,
+    "ingredientes": [
+      "220 g de spaghetti",
+      "100 g de panceta o tocino en cubos",
+      "3 yemas de huevo",
+      "60 g de queso pecorino o parmesano rallado",
+      "Pimienta negra recién molida"
+    ],
+    "pasos": [
+      "Cuece la pasta en agua con sal y reserva media taza del agua.",
+      "Dora la panceta en sartén sin aceite extra y retira del fuego.",
+      "Bate las yemas con el queso y abundante pimienta negra.",
+      "Mezcla la pasta caliente fuera del fuego con la emulsión y agua de cocción."
+    ]
+  },
+  {
+    "id": "r08",
+    "titulo": "Pizza Margherita Napolitana",
+    "descripcion": "Masa delgada horneada con salsa de tomate San Marzano, mozzarella fresca y albahaca.",
+    "imagen": "https://www.themealdb.com/images/media/meals/x0lk931587671540.jpg",
+    "categorias": ["Italiana", "Plato fuerte", "Vegetariana"],
+    "cocina": "Italiana",
+    "tiempoMin": 45,
+    "dificultad": "Media",
+    "porciones": 3,
+    "calorias": 520,
+    "costoMxn": 125,
+    "ingredientes": [
+      "300 g de masa para pizza",
+      "150 g de puré de tomate natural",
+      "180 g de mozzarella fresca",
+      "Hojas de albahaca fresca",
+      "Aceite de oliva extra virgen"
+    ],
+    "pasos": [
+      "Estira la masa en disco delgado sobre charola enharinada.",
+      "Unta el tomate triturado con una pizca de sal.",
+      "Distribuye la mozzarella en trozos y hornea a 240 °C por 12 minutos.",
+      "Termina con albahaca fresca y un hilo de aceite de oliva."
+    ]
+  },
+  {
+    "id": "r09",
+    "titulo": "Risotto Cremoso de Champiñones",
+    "descripcion": "Arroz arborio cocido lentamente con caldo caliente, hongos salteados y parmesano.",
+    "imagen": "https://www.themealdb.com/images/media/meals/xxrxux1503070723.jpg",
+    "categorias": ["Italiana", "Plato fuerte", "Vegetariana"],
+    "cocina": "Italiana",
+    "tiempoMin": 38,
+    "dificultad": "Media",
+    "porciones": 3,
+    "calorias": 470,
+    "costoMxn": 130,
+    "ingredientes": [
+      "250 g de arroz arborio",
+      "250 g de champiñones fileteados",
+      "900 ml de caldo de verduras caliente",
+      "50 g de queso parmesano",
+      "30 g de mantequilla y cebolla"
+    ],
+    "pasos": [
+      "Saltea los champiñones con mantequilla y resérvalos.",
+      "Sofríe cebolla picada y tuesta el arroz 2 minutos.",
+      "Agrega caldo caliente cucharón a cucharón removiendo hasta quedar cremoso.",
+      "Integra los champiñones y el parmesano al final."
+    ]
+  },
+  {
+    "id": "r10",
+    "titulo": "Lasaña Boloñesa al Horno",
+    "descripcion": "Capas de pasta fresca con ragú de res, salsa bechamel suave y queso gratinado.",
+    "imagen": "https://www.themealdb.com/images/media/meals/wtsvxx1511296896.jpg",
+    "categorias": ["Italiana", "Plato fuerte", "Tradicional"],
+    "cocina": "Italiana",
+    "tiempoMin": 65,
+    "dificultad": "Difícil",
+    "porciones": 6,
+    "calorias": 610,
+    "costoMxn": 210,
+    "ingredientes": [
+      "12 láminas de pasta para lasaña",
+      "500 g de carne molida de res",
+      "400 g de tomate triturado",
+      "400 ml de salsa bechamel",
+      "150 g de queso mozzarella rallado"
+    ],
+    "pasos": [
+      "Cocina la carne con ajo, cebolla y tomate por 25 minutos.",
+      "Alterna capas de salsa boloñesa, pasta y bechamel en un refractario.",
+      "Cubre con mozzarella rallada.",
+      "Hornea a 190 °C por 30 minutos hasta dorar."
+    ]
+  },
+  {
+    "id": "r11",
+    "titulo": "Penne al Pesto de Albahaca",
+    "descripcion": "Pasta corta con salsa verde aromática de albahaca, nuez, ajo y aceite de oliva.",
+    "imagen": "https://www.themealdb.com/images/media/meals/ustsqw1468250014.jpg",
+    "categorias": ["Italiana", "Rápida", "Vegetariana", "Económica"],
+    "cocina": "Italiana",
+    "tiempoMin": 18,
+    "dificultad": "Fácil",
+    "porciones": 2,
+    "calorias": 450,
+    "costoMxn": 90,
+    "ingredientes": [
+      "200 g de pasta penne",
+      "2 tazas de albahaca fresca",
+      "40 g de nuez o piñón",
+      "40 g de queso parmesano",
+      "60 ml de aceite de oliva y 1 diente de ajo"
+    ],
+    "pasos": [
+      "Cuece la pasta en agua salada hasta quedar al dente.",
+      "Procesa la albahaca, nuez, ajo, parmesano y aceite de oliva.",
+      "Mezcla la pasta tibia con el pesto y un par de cucharadas de agua de cocción.",
+      "Sirve con más parmesano por encima."
+    ]
+  },
+  {
+    "id": "r12",
+    "titulo": "Bruschettas Caprese al Ajo",
+    "descripcion": "Rebanadas de pan rústico tostado con jitomate cherry, mozzarella, albahaca y balsámico.",
+    "imagen": "https://www.themealdb.com/images/media/meals/1548772327.jpg",
+    "categorias": ["Italiana", "Rápida", "Vegetariana", "Económica", "Saludable"],
+    "cocina": "Italiana",
+    "tiempoMin": 12,
+    "dificultad": "Fácil",
+    "porciones": 2,
+    "calorias": 280,
+    "costoMxn": 70,
+    "ingredientes": [
+      "6 rebanadas de pan baguette o ciabatta",
+      "200 g de jitomate cherry picado",
+      "120 g de mozzarella fresca",
+      "1 diente de ajo",
+      "Albahaca y reducción balsámica"
+    ],
+    "pasos": [
+      "Tuesta el pan y frota suavemente con el diente de ajo.",
+      "Mezcla el jitomate con albahaca, aceite de oliva y sal.",
+      "Coloca la mezcla y la mozzarella sobre el pan tibio.",
+      "Termina con unas gotas de vinagre balsámico."
+    ]
+  },
+  {
+    "id": "r13",
+    "titulo": "Ramen Casero de Cerdo y Huevo",
+    "descripcion": "Caldo profundo de soya y jengibre con fideos, lomo sellado, cebollín y huevo marinado.",
+    "imagen": "https://www.themealdb.com/images/media/meals/syqypv1486981727.jpg",
+    "categorias": ["Asiática", "Sopa", "Plato fuerte"],
+    "cocina": "Asiática",
+    "tiempoMin": 45,
+    "dificultad": "Media",
+    "porciones": 2,
+    "calorias": 530,
+    "costoMxn": 145,
+    "ingredientes": [
+      "200 g de fideos para ramen",
+      "800 ml de caldo de pollo o cerdo",
+      "200 g de lomo de cerdo",
+      "2 huevos cocidos 6 minutos",
+      "3 cdas de salsa de soya, jengibre y cebollín"
+    ],
+    "pasos": [
+      "Hierve el caldo con jengibre, ajo y salsa de soya por 15 minutos.",
+      "Sella el lomo de cerdo en sartén bien caliente y rebana.",
+      "Cuece los fideos aparte siguiendo el paquete.",
+      "Sirve los fideos con el caldo, el cerdo, huevo partido y cebollín."
+    ]
+  },
+  {
+    "id": "r14",
+    "titulo": "Pad Thai de Camarón",
+    "descripcion": "Fideos de arroz salteados en salsa de tamarindo con camarones, cacahuate y brotes de soya.",
+    "imagen": "https://www.themealdb.com/images/media/meals/1529446352.jpg",
+    "categorias": ["Asiática", "Plato fuerte", "Rápida", "Picante"],
+    "cocina": "Asiática",
+    "tiempoMin": 25,
+    "dificultad": "Media",
+    "porciones": 2,
+    "calorias": 490,
+    "costoMxn": 160,
+    "ingredientes": [
+      "180 g de fideos de arroz",
+      "250 g de camarón limpio",
+      "2 cdas de pasta de tamarindo",
+      "1 huevo",
+      "Cacahuate tostado, cebollín y limón"
+    ],
+    "pasos": [
+      "Hidrata los fideos en agua tibia hasta suavizar.",
+      "Saltea los camarones en wok caliente y aparta a un lado para cuajar el huevo.",
+      "Añade los fideos y la salsa de tamarindo con soya y un toque de chile.",
+      "Sirve con cacahuate picado, cebollín y limón."
+    ]
+  },
+  {
+    "id": "r15",
+    "titulo": "Pollo Teriyaki con Arroz al Vapor",
+    "descripcion": "Muslos de pollo glaseados en salsa dulce de soya y mirin sobre arroz blanco y ajonjolí.",
+    "imagen": "https://www.themealdb.com/images/media/meals/wvpsxx1468256321.jpg",
+    "categorias": ["Asiática", "Plato fuerte", "Rápida"],
+    "cocina": "Asiática",
+    "tiempoMin": 25,
+    "dificultad": "Fácil",
+    "porciones": 3,
+    "calorias": 510,
+    "costoMxn": 115,
+    "ingredientes": [
+      "450 g de muslo de pollo en cubos",
+      "4 cdas de salsa de soya",
+      "2 cdas de miel o azúcar morena",
+      "1 taza de arroz blanco",
+      "Ajonjolí tostado y cebollín"
+    ],
+    "pasos": [
+      "Cuece el arroz al vapor hasta quedar suave.",
+      "Dora el pollo en sartén con un poco de aceite.",
+      "Vierte soya, miel y jengibre rallado; deja reducir hasta glasear.",
+      "Sirve sobre el arroz con ajonjolí y cebollín."
+    ]
+  },
+  {
+    "id": "r16",
+    "titulo": "Arroz Frito con Verduras y Huevo",
+    "descripcion": "Wok rápido de arroz frío salteado con zanahoria, chícharos, cebollín y salsa de soya.",
+    "imagen": "https://www.themealdb.com/images/media/meals/1529444830.jpg",
+    "categorias": ["Asiática", "Rápida", "Vegetariana", "Económica"],
+    "cocina": "Asiática",
+    "tiempoMin": 15,
+    "dificultad": "Fácil",
+    "porciones": 2,
+    "calorias": 380,
+    "costoMxn": 55,
+    "ingredientes": [
+      "2 tazas de arroz cocido frío",
+      "2 huevos batidos",
+      "1 taza de zanahoria y chícharos",
+      "2 cdas de salsa de soya",
+      "Aceite de ajonjolí y cebollín"
+    ],
+    "pasos": [
+      "Saltea las verduras en wok bien caliente durante 3 minutos.",
+      "Agrega el huevo batido y revuelve rápido.",
+      "Incorpora el arroz frío y la salsa de soya saltando a fuego alto.",
+      "Termina con gotas de aceite de ajonjolí y cebollín."
+    ]
+  },
+  {
+    "id": "r17",
+    "titulo": "Curry Verde Tailandés de Tofu",
+    "descripcion": "Tofu dorado en salsa cremosa de leche de coco, pasta de curry verde y verduras crujientes.",
+    "imagen": "https://www.themealdb.com/images/media/meals/xrrwpx1487347049.jpg",
+    "categorias": ["Asiática", "Vegana", "Picante", "Saludable", "Plato fuerte"],
+    "cocina": "Asiática",
+    "tiempoMin": 28,
+    "dificultad": "Fácil",
+    "porciones": 3,
+    "calorias": 395,
+    "costoMxn": 110,
+    "ingredientes": [
+      "300 g de tofu firme en cubos",
+      "400 ml de leche de coco",
+      "2 cdas de pasta de curry verde",
+      "1 pimiento y 1 calabacita",
+      "Albahaca y jugo de limón"
+    ],
+    "pasos": [
+      "Dora los cubos de tofu en sartén y resérvalos.",
+      "Sofríe la pasta de curry verde 1 minuto y agrega la leche de coco.",
+      "Incorpora las verduras y cocina 6 minutos.",
+      "Regresa el tofu, añade albahaca y sirve caliente."
+    ]
+  },
+  {
+    "id": "r18",
+    "titulo": "Gyozas de Cerdo y Col al Sartén",
+    "descripcion": "Empanadillas japonesas doradas por la base y cocidas al vapor con salsa de soya y vinagre.",
+    "imagen": "https://www.themealdb.com/images/media/meals/1529443236.jpg",
+    "categorias": ["Asiática", "Plato fuerte", "Económica"],
+    "cocina": "Asiática",
+    "tiempoMin": 35,
+    "dificultad": "Media",
+    "porciones": 3,
+    "calorias": 360,
+    "costoMxn": 95,
+    "ingredientes": [
+      "18 obleas para gyoza",
+      "250 g de carne molida de cerdo",
+      "1 taza de col finamente picada",
+      "Jengibre rallado y ajo",
+      "Salsa de soya y vinagre de arroz"
+    ],
+    "pasos": [
+      "Mezcla el cerdo con col, jengibre, ajo y un chorrito de soya.",
+      "Rellena cada oblea y sella los bordes haciendo pliegues.",
+      "Dora la base en sartén, agrega 1/4 taza de agua y tapa 5 minutos al vapor.",
+      "Sirve con salsa de soya y vinagre."
+    ]
+  },
+  {
+    "id": "r19",
+    "titulo": "Bowl Mediterráneo de Falafel",
+    "descripcion": "Croquetas especiadas de garbanzo sobre arroz o quinoa con hummus, pepino y tahini.",
+    "imagen": "https://www.themealdb.com/images/media/meals/txsupu1511815755.jpg",
+    "categorias": ["Mediterránea", "Vegana", "Saludable", "Plato fuerte"],
+    "cocina": "Mediterránea",
+    "tiempoMin": 30,
+    "dificultad": "Media",
+    "porciones": 2,
+    "calorias": 440,
+    "costoMxn": 95,
+    "ingredientes": [
+      "1 taza de garbanzos cocidos",
+      "Perejil, cilantro, comino y ajo",
+      "1 pepino y jitomates cherry",
+      "3 cdas de hummus",
+      "Aderezo de tahini con limón"
+    ],
+    "pasos": [
+      "Procesa los garbanzos con hierbas, comino y ajo; forma bolitas.",
+      "Hornea o dora los falafels en sartén con poco aceite.",
+      "Arma el bowl con hojas verdes, pepino, jitomate y hummus.",
+      "Corona con los falafels tibios y salsa de tahini."
+    ]
+  },
+  {
+    "id": "r20",
+    "titulo": "Ensalada Griega con Queso Feta",
+    "descripcion": "Pepino, jitomate, aceitunas Kalamata, cebolla morada y feta con orégano y aceite de oliva.",
+    "imagen": "https://www.themealdb.com/images/media/meals/wvqpwt1468339226.jpg",
+    "categorias": ["Mediterránea", "Saludable", "Rápida", "Vegetariana"],
+    "cocina": "Mediterránea",
+    "tiempoMin": 10,
+    "dificultad": "Fácil",
+    "porciones": 2,
+    "calorias": 260,
+    "costoMxn": 85,
+    "ingredientes": [
+      "2 jitomates en gajos",
+      "1 pepino en medias lunas",
+      "100 g de queso feta",
+      "12 aceitunas negras",
+      "Orégano seco y aceite de oliva"
+    ],
+    "pasos": [
+      "Corta los vegetales en trozos medianos y colócalos en un tazón.",
+      "Añade las aceitunas y la cebolla morada fileteada.",
+      "Coloca el queso feta encima y espolvorea orégano.",
+      "Aliña con aceite de oliva, limón y sal."
+    ]
+  },
+  {
+    "id": "r21",
+    "titulo": "Salmón al Limón con Espárragos",
+    "descripcion": "Filete de salmón sellado con mantequilla de ajo, eneldo y espárragos tiernos.",
+    "imagen": "https://www.themealdb.com/images/media/meals/1548772327.jpg",
+    "categorias": ["Mediterránea", "Saludable", "Rápida", "Plato fuerte"],
+    "cocina": "Mediterránea",
+    "tiempoMin": 20,
+    "dificultad": "Fácil",
+    "porciones": 2,
+    "calorias": 420,
+    "costoMxn": 210,
+    "ingredientes": [
+      "2 filetes de salmón",
+      "1 manojo de espárragos",
+      "1 limón amarillo",
+      "1 cda de aceite de oliva",
+      "Ajo picado y eneldo"
+    ],
+    "pasos": [
+      "Salpimienta el salmón y séllalo con la piel hacia abajo 4 minutos.",
+      "Voltea, añade los espárragos alrededor y cocina 4 minutos más.",
+      "Agrega jugo de limón, ajo y eneldo al apagar el fuego.",
+      "Sirve de inmediato con rodajas de limón."
+    ]
+  },
+  {
+    "id": "r22",
+    "titulo": "Shakshuka de Jitomate y Especias",
+    "descripcion": "Huevos escalfados directamente en salsa tibia de jitomate, pimiento, comino y pimentón.",
+    "imagen": "https://www.themealdb.com/images/media/meals/g373701551450225.jpg",
+    "categorias": ["Mediterránea", "Desayunos", "Vegetariana", "Saludable", "Económica"],
+    "cocina": "Mediterránea",
+    "tiempoMin": 22,
+    "dificultad": "Fácil",
+    "porciones": 2,
+    "calorias": 330,
+    "costoMxn": 75,
+    "ingredientes": [
+      "4 huevos",
+      "400 g de jitomate triturado",
+      "1 pimiento rojo picado",
+      "1 cdta de comino y pimentón",
+      "Perejil fresco y pan pita"
+    ],
+    "pasos": [
+      "Sofríe cebolla y pimiento con comino y pimentón.",
+      "Vierte el jitomate y cocina 8 minutos hasta espesar.",
+      "Haz 4 huecos, rompe un huevo en cada uno y tapa 5 minutos.",
+      "Espolvorea perejil y sirve con pan pita."
+    ]
+  },
+  {
+    "id": "r23",
+    "titulo": "Hummus Cremoso con Pan Pita",
+    "descripcion": "Puré sedoso de garbanzo, tahini, limón y ajo servido con aceite de oliva y pimentón.",
+    "imagen": "https://www.themealdb.com/images/media/meals/rvxxuy1468312893.jpg",
+    "categorias": ["Mediterránea", "Vegana", "Saludable", "Rápida", "Económica"],
+    "cocina": "Mediterránea",
+    "tiempoMin": 12,
+    "dificultad": "Fácil",
+    "porciones": 4,
+    "calorias": 210,
+    "costoMxn": 60,
+    "ingredientes": [
+      "2 tazas de garbanzos cocidos",
+      "3 cdas de tahini",
+      "1 limón en jugo",
+      "1 diente de ajo",
+      "Aceite de oliva y pan pita"
+    ],
+    "pasos": [
+      "Procesa los garbanzos con tahini, ajo, limón y 3 cdas de agua fría.",
+      "Ajusta la sal y procesa hasta obtener una crema muy lisa.",
+      "Sirve en plato hondo con aceite de oliva y pimentón.",
+      "Acompaña con pan pita tibio o bastones de verduras."
+    ]
+  },
+  {
+    "id": "r24",
+    "titulo": "Tabbouleh Fresco de Perejil",
+    "descripcion": "Ensalada ligera de trigo bulgur con abundante perejil, hierbabuena, jitomate y limón.",
+    "imagen": "https://www.themealdb.com/images/media/meals/yqwtvu1487426027.jpg",
+    "categorias": ["Mediterránea", "Vegana", "Saludable", "Rápida", "Económica"],
+    "cocina": "Mediterránea",
+    "tiempoMin": 18,
+    "dificultad": "Fácil",
+    "porciones": 3,
+    "calorias": 220,
+    "costoMxn": 65,
+    "ingredientes": [
+      "1/2 taza de trigo bulgur fino",
+      "2 manojos de perejil picado",
+      "1/2 manojo de hierbabuena",
+      "2 jitomates en cubitos",
+      "Jugo de 2 limones y aceite de oliva"
+    ],
+    "pasos": [
+      "Hidrata el bulgur en agua caliente 10 minutos y escurre bien.",
+      "Pica finamente el perejil, la hierbabuena y los jitomates.",
+      "Mezcla todo en un tazón con el jugo de limón y aceite de oliva.",
+      "Refrigera 10 minutos antes de servir."
+    ]
+  },
+  {
+    "id": "r25",
+    "titulo": "Hamburguesa Clásica con Cheddar",
+    "descripcion": "Carne de res jugosa a la plancha en pan brioche con queso cheddar, pepinillos y salsa de la casa.",
+    "imagen": "https://www.themealdb.com/images/media/meals/k420tj1585565244.jpg",
+    "categorias": ["Americana", "Plato fuerte", "Rápida"],
+    "cocina": "Americana",
+    "tiempoMin": 20,
+    "dificultad": "Fácil",
+    "porciones": 2,
+    "calorias": 640,
+    "costoMxn": 140,
+    "ingredientes": [
+      "300 g de carne molida de res 80/20",
+      "2 panes brioche",
+      "2 rebanadas de queso cheddar",
+      "Lechuga, jitomate y pepinillos",
+      "Mayonesa y mostaza"
+    ],
+    "pasos": [
+      "Forma dos discos de carne sin apretar demasiado y salpimienta.",
+      "Sella 3 minutos por lado en plancha caliente; funde el cheddar al final.",
+      "Tuesta ligeramente los panes con mantequilla.",
+      "Arma con lechuga, jitomate, pepinillos y aderezo."
+    ]
+  },
+  {
+    "id": "r26",
+    "titulo": "Mac & Cheese Cremoso al Horno",
+    "descripcion": "Coditos bañados en salsa sedosa de cheddar y gouda con costra crujiente de pan molido.",
+    "imagen": "https://www.themealdb.com/images/media/meals/xutquv1505330523.jpg",
+    "categorias": ["Americana", "Plato fuerte", "Vegetariana", "Económica"],
+    "cocina": "Americana",
+    "tiempoMin": 30,
+    "dificultad": "Fácil",
+    "porciones": 4,
+    "calorias": 580,
+    "costoMxn": 110,
+    "ingredientes": [
+      "300 g de pasta codito",
+      "200 g de queso cheddar rallado",
+      "400 ml de leche",
+      "30 g de mantequilla y 2 cdas de harina",
+      "Pan molido para gratinar"
+    ],
+    "pasos": [
+      "Cuece la pasta 2 minutos menos de lo indicado.",
+      "Prepara un roux con mantequilla y harina; agrega la leche tibia.",
+      "Funde el queso fuera del fuego y mezcla con la pasta.",
+      "Espolvorea pan molido y gratina 10 minutos."
+    ]
+  },
+  {
+    "id": "r27",
+    "titulo": "Alitas BBQ Horneadas Crujientes",
+    "descripcion": "Alitas de pollo doradas al horno y glaseadas en salsa barbacoa ahumada con miel.",
+    "imagen": "https://www.themealdb.com/images/media/meals/x0lk931587671540.jpg",
+    "categorias": ["Americana", "Plato fuerte", "Picante"],
+    "cocina": "Americana",
+    "tiempoMin": 45,
+    "dificultad": "Fácil",
+    "porciones": 3,
+    "calorias": 520,
+    "costoMxn": 130,
+    "ingredientes": [
+      "700 g de alitas de pollo",
+      "1 cdta de polvo para hornear",
+      "150 ml de salsa BBQ",
+      "1 cda de miel",
+      "Bastones de apio y zanahoria"
+    ],
+    "pasos": [
+      "Seca las alitas y mézclalas con sal, pimienta y polvo para hornear.",
+      "Hornea a 220 °C por 35 minutos volteando a mitad de tiempo.",
+      "Barniza con la salsa BBQ y miel; hornea 5 minutos más.",
+      "Sirve con apio y zanahoria."
+    ]
+  },
+  {
+    "id": "r28",
+    "titulo": "Hotcakes Esponjosos de Avena y Plátano",
+    "descripcion": "Torre de hotcakes dorados sin azúcar refinada, servidos con miel de maple y frutos rojos.",
+    "imagen": "https://www.themealdb.com/images/media/meals/rwuyqx1511383174.jpg",
+    "categorias": ["Americana", "Desayunos", "Saludable", "Rápida", "Vegetariana"],
+    "cocina": "Americana",
+    "tiempoMin": 15,
+    "dificultad": "Fácil",
+    "porciones": 2,
+    "calorias": 340,
+    "costoMxn": 55,
+    "ingredientes": [
+      "1 taza de avena molida",
+      "1 plátano maduro",
+      "1 huevo y 1/2 taza de leche",
+      "1 cdta de polvo para hornear y canela",
+      "Frutos rojos y miel de maple"
+    ],
+    "pasos": [
+      "Licua la avena, el plátano, huevo, leche, canela y polvo para hornear.",
+      "Deja reposar 3 minutos para que espese ligeramente.",
+      "Cocina porciones en sartén antiadherente 2 minutos por lado.",
+      "Sirve con frutos rojos y un hilo de miel."
+    ]
+  },
+  {
+    "id": "r29",
+    "titulo": "Sándwich Club de Pavo y Aguacate",
+    "descripcion": "Pan tostado en tres pisos con pechuga de pavo, tocino crujiente, aguacate y jitomate.",
+    "imagen": "https://www.themealdb.com/images/media/meals/1550441882.jpg",
+    "categorias": ["Americana", "Desayunos", "Rápida"],
+    "cocina": "Americana",
+    "tiempoMin": 15,
+    "dificultad": "Fácil",
+    "porciones": 2,
+    "calorias": 470,
+    "costoMxn": 95,
+    "ingredientes": [
+      "6 rebanadas de pan de caja integral",
+      "150 g de pechuga de pavo",
+      "4 tiras de tocino",
+      "1/2 aguacate en láminas",
+      "Lechuga, jitomate y mayonesa"
+    ],
+    "pasos": [
+      "Tuesta el pan y dora el tocino hasta quedar crujiente.",
+      "Arma la primera capa con mayonesa, pavo, lechuga y jitomate.",
+      "Coloca el segundo pan, agrega aguacate y tocino, y cierra.",
+      "Corta en triángulos asegurando con palillos."
+    ]
+  },
+  {
+    "id": "r30",
+    "titulo": "Tiramisú Clásico en Vaso",
+    "descripcion": "Postre italiano de bizcocho remojado en espresso, crema de mascarpone y cacao amargo.",
+    "imagen": "https://www.themealdb.com/images/media/meals/wyrqqq1468233628.jpg",
+    "categorias": ["Postres", "Italiana", "Vegetariana"],
+    "cocina": "Italiana",
+    "tiempoMin": 25,
+    "dificultad": "Media",
+    "porciones": 4,
+    "calorias": 390,
+    "costoMxn": 140,
+    "ingredientes": [
+      "250 g de queso mascarpone",
+      "200 ml de crema para batir",
+      "12 soletas",
+      "1 taza de café espresso frío",
+      "2 cdas de cacao en polvo"
+    ],
+    "pasos": [
+      "Bate la crema con azúcar glass e integra el mascarpone suavemente.",
+      "Sumerge brevemente las soletas en el café frío.",
+      "Alterna capas de soletas y crema en vasos individuales.",
+      "Refrigera 2 horas y espolvorea cacao antes de servir."
+    ]
+  },
+  {
+    "id": "r31",
+    "titulo": "Brownies Húmedos de Chocolate",
+    "descripcion": "Cuadros intensos de cacao oscuro con centro suave, corteza brillante y nuez troceada.",
+    "imagen": "https://www.themealdb.com/images/media/meals/yypvst1511386427.jpg",
+    "categorias": ["Postres", "Americana", "Vegetariana", "Económica"],
+    "cocina": "Americana",
+    "tiempoMin": 35,
+    "dificultad": "Fácil",
+    "porciones": 8,
+    "calorias": 310,
+    "costoMxn": 95,
+    "ingredientes": [
+      "150 g de chocolate amargo",
+      "115 g de mantequilla",
+      "2 huevos y 150 g de azúcar",
+      "75 g de harina de trigo",
+      "50 g de nuez picada"
+    ],
+    "pasos": [
+      "Derrite el chocolate con la mantequilla a baño maría.",
+      "Bate los huevos con el azúcar e incorpora el chocolate tibio.",
+      "Añade la harina y la nuez de forma envolvente.",
+      "Hornea a 180 °C por 22 minutos sin resecar el centro."
+    ]
+  },
+  {
+    "id": "r32",
+    "titulo": "Cheesecake de Frutos Rojos sin Horno",
+    "descripcion": "Base crujiente de galleta con crema suave de queso y mermelada casera de fresas.",
+    "imagen": "https://www.themealdb.com/images/media/meals/vrspxv1511722107.jpg",
+    "categorias": ["Postres", "Vegetariana", "Rápida"],
+    "cocina": "Internacional",
+    "tiempoMin": 30,
+    "dificultad": "Fácil",
+    "porciones": 6,
+    "calorias": 380,
+    "costoMxn": 145,
+    "ingredientes": [
+      "180 g de galleta María o Graham molida",
+      "80 g de mantequilla derretida",
+      "380 g de queso crema",
+      "200 ml de crema para batir",
+      "200 g de frutos rojos"
+    ],
+    "pasos": [
+      "Mezcla la galleta con mantequilla y presiona en la base del molde.",
+      "Bate el queso crema con azúcar y crema batida hasta espesar.",
+      "Vierte sobre la base y refrigera mínimo 3 horas.",
+      "Cubre con frutos rojos frescos o compota tibia."
+    ]
+  },
+  {
+    "id": "r33",
+    "titulo": "Flan Napolitano de Vainilla",
+    "descripcion": "Flan cremoso cocido a baño maría con caramelo dorado y esencia natural de vainilla.",
+    "imagen": "https://www.themealdb.com/images/media/meals/qxutws1486978099.jpg",
+    "categorias": ["Postres", "Mexicana", "Vegetariana", "Económica"],
+    "cocina": "Mexicana",
+    "tiempoMin": 55,
+    "dificultad": "Media",
+    "porciones": 6,
+    "calorias": 290,
+    "costoMxn": 85,
+    "ingredientes": [
+      "5 huevos",
+      "1 lata de leche condensada",
+      "1 lata de leche evaporada",
+      "1 cdta de vainilla",
+      "120 g de azúcar para el caramelo"
+    ],
+    "pasos": [
+      "Derrite el azúcar en el molde hasta lograr un caramelo ámbar.",
+      "Licua los huevos, las dos leches y la vainilla sin hacer mucha espuma.",
+      "Vierte en el molde, tapa con aluminio y cuece a baño maría 45 minutos.",
+      "Enfría por completo antes de desmoldar."
+    ]
+  },
+  {
+    "id": "r34",
+    "titulo": "Churros Caseros con Chocolate",
+    "descripcion": "Masa ligera frita hasta quedar dorada y crujiente, espolvoreada con azúcar y canela.",
+    "imagen": "https://www.themealdb.com/images/media/meals/tqtywx1468317395.jpg",
+    "categorias": ["Postres", "Mexicana", "Vegetariana", "Económica"],
+    "cocina": "Mexicana",
+    "tiempoMin": 30,
+    "dificultad": "Media",
+    "porciones": 4,
+    "calorias": 350,
+    "costoMxn": 65,
+    "ingredientes": [
+      "1 taza de agua",
+      "1 taza de harina de trigo",
+      "2 cdas de mantequilla",
+      "Azúcar y canela molida",
+      "Chocolate de mesa para acompañar"
+    ],
+    "pasos": [
+      "Hierve el agua con mantequilla y sal; agrega la harina de golpe y mezcla.",
+      "Coloca la masa tibia en manga con duya de estrella.",
+      "Fríe tiras en aceite caliente hasta dorar y escurre.",
+      "Pasa por azúcar con canela y sirve con chocolate caliente."
+    ]
+  },
+  {
+    "id": "r35",
+    "titulo": "Mousse Ligero de Mango y Limón",
+    "descripcion": "Postre fresco y aireado de pulpa de mango maduro con yogur griego y ralladura cítrica.",
+    "imagen": "https://www.themealdb.com/images/media/meals/adxcqr1618574159.jpg",
+    "categorias": ["Postres", "Saludable", "Rápida", "Vegetariana"],
+    "cocina": "Internacional",
+    "tiempoMin": 15,
+    "dificultad": "Fácil",
+    "porciones": 4,
+    "calorias": 180,
+    "costoMxn": 75,
+    "ingredientes": [
+      "2 mangos maduros",
+      "200 g de yogur griego natural",
+      "1 limón en jugo y ralladura",
+      "2 cdas de miel de abeja",
+      "Hojas de menta fresca"
+    ],
+    "pasos": [
+      "Licua la pulpa de mango con el jugo de limón y la miel.",
+      "Integra el yogur griego con movimientos suaves.",
+      "Sirve en copas y refrigera 1 hora.",
+      "Decora con ralladura de limón y menta."
+    ]
+  },
+  {
+    "id": "r36",
+    "titulo": "Galletas de Avena y Chispas de Chocolate",
+    "descripcion": "Galletas suaves por dentro y doradas por fuera con hojuelas de avena y cacao oscuro.",
+    "imagen": "https://www.themealdb.com/images/media/meals/1549542994.jpg",
+    "categorias": ["Postres", "Rápida", "Vegetariana", "Económica"],
+    "cocina": "Americana",
+    "tiempoMin": 25,
+    "dificultad": "Fácil",
+    "porciones": 12,
+    "calorias": 165,
+    "costoMxn": 70,
+    "ingredientes": [
+      "1 taza de avena en hojuelas",
+      "3/4 taza de harina",
+      "80 g de mantequilla suave",
+      "1 huevo y 1/2 taza de azúcar mascabado",
+      "100 g de chispas de chocolate"
+    ],
+    "pasos": [
+      "Acrema la mantequilla con el azúcar y añade el huevo.",
+      "Incorpora harina, avena, pizca de sal y chispas de chocolate.",
+      "Forma bolitas sobre charola con papel encerado.",
+      "Hornea a 180 °C por 11 minutos."
+    ]
+  },
+  {
+    "id": "r37",
+    "titulo": "Bowl de Quinoa, Camote y Aguacate",
+    "descripcion": "Plato completo con quinoa tibia, camote rostizado con paprika, espinaca y aderezo cítrico.",
+    "imagen": "https://www.themealdb.com/images/media/meals/1550441275.jpg",
+    "categorias": ["Saludable", "Vegana", "Plato fuerte"],
+    "cocina": "Internacional",
+    "tiempoMin": 30,
+    "dificultad": "Fácil",
+    "porciones": 2,
+    "calorias": 410,
+    "costoMxn": 95,
+    "ingredientes": [
+      "1 taza de quinoa cocida",
+      "1 camote mediano en cubos",
+      "2 tazas de espinaca fresca",
+      "1/2 aguacate",
+      "Semillas de calabaza y aderezo de limón"
+    ],
+    "pasos": [
+      "Rostiza el camote con aceite de oliva y paprika a 200 °C por 20 minutos.",
+      "Arma la base del bowl con espinaca y quinoa tibia.",
+      "Agrega el camote, aguacate en abanico y semillas.",
+      "Baña con aderezo de limón y aceite de oliva."
+    ]
+  },
+  {
+    "id": "r38",
+    "titulo": "Tacos Veganos de Coliflor Rostizada",
+    "descripcion": "Floretes de coliflor especiados al horno con col morada y crema de aguacate y cilantro.",
+    "imagen": "https://www.themealdb.com/images/media/meals/tvtxpq1511464705.jpg",
+    "categorias": ["Vegana", "Mexicana", "Saludable", "Picante", "Económica"],
+    "cocina": "Mexicana",
+    "tiempoMin": 28,
+    "dificultad": "Fácil",
+    "porciones": 3,
+    "calorias": 310,
+    "costoMxn": 75,
+    "ingredientes": [
+      "1/2 coliflor en floretes pequeños",
+      "1 cdta de comino y chile en polvo",
+      "8 tortillas de maíz",
+      "1 taza de col morada fileteada",
+      "1 aguacate licuado con cilantro y limón"
+    ],
+    "pasos": [
+      "Mezcla la coliflor con aceite, comino y chile en polvo.",
+      "Rostiza 20 minutos a 210 °C hasta dorar los bordes.",
+      "Licua el aguacate con cilantro, limón y agua para la salsa.",
+      "Sirve en tortillas calientes con col morada y salsa."
+    ]
+  },
+  {
+    "id": "r39",
+    "titulo": "Sopa Cremosa de Lentejas y Zanahoria",
+    "descripcion": "Sopa reconfortante de lentejas rojas, cúrcuma, zanahoria y un toque de limón.",
+    "imagen": "https://www.themealdb.com/images/media/meals/58oia61564916529.jpg",
+    "categorias": ["Saludable", "Vegana", "Sopa", "Económica"],
+    "cocina": "Mediterránea",
+    "tiempoMin": 30,
+    "dificultad": "Fácil",
+    "porciones": 4,
+    "calorias": 270,
+    "costoMxn": 60,
+    "ingredientes": [
+      "1 taza de lentejas rojas",
+      "2 zanahorias en cubos",
+      "1 cebolla y 2 dientes de ajo",
+      "1 cdta de cúrcuma y comino",
+      "1 litro de caldo de verduras"
+    ],
+    "pasos": [
+      "Sofríe cebolla, ajo y zanahoria con las especias 4 minutos.",
+      "Agrega las lentejas lavadas y el caldo.",
+      "Hierve a fuego medio 20 minutos hasta que las lentejas se deshagan.",
+      "Sirve con perejil y unas gotas de limón."
+    ]
+  },
+  {
+    "id": "r40",
+    "titulo": "Ensalada César Ligera con Pollo a la Plancha",
+    "descripcion": "Lechuga romana crujiente con pollo marinado, crutones caseros y aderezo ligero de yogur.",
+    "imagen": "https://www.themealdb.com/images/media/meals/k29viq1585565980.jpg",
+    "categorias": ["Saludable", "Rápida", "Plato fuerte"],
+    "cocina": "Internacional",
+    "tiempoMin": 20,
+    "dificultad": "Fácil",
+    "porciones": 2,
+    "calorias": 350,
+    "costoMxn": 105,
+    "ingredientes": [
+      "250 g de pechuga de pollo",
+      "1 lechuga romana",
+      "100 g de yogur griego sin azúcar",
+      "30 g de queso parmesano",
+      "1 cda de mostaza Dijon y limón"
+    ],
+    "pasos": [
+      "Asa la pechuga de pollo salpimentada y rebánala.",
+      "Mezcla yogur, mostaza, limón, ajo en polvo y parmesano para el aderezo.",
+      "Trocea la lechuga romana y mezcla con el aderezo.",
+      "Sirve con el pollo tibio y crutones."
+    ]
+  },
+  {
+    "id": "r41",
+    "titulo": "Wrap de Hummus y Vegetales Asados",
+    "descripcion": "Tortilla integral rellena de calabacita y pimiento asados, espinaca y hummus cremoso.",
+    "imagen": "https://www.themealdb.com/images/media/meals/uwxqwy1483389553.jpg",
+    "categorias": ["Vegana", "Saludable", "Rápida", "Económica"],
+    "cocina": "Mediterránea",
+    "tiempoMin": 15,
+    "dificultad": "Fácil",
+    "porciones": 2,
+    "calorias": 320,
+    "costoMxn": 70,
+    "ingredientes": [
+      "2 tortillas grandes de harina integral",
+      "4 cdas de hummus",
+      "1 calabacita y 1 pimiento en tiras",
+      "1 taza de espinaca",
+      "Orégano y aceite de oliva"
+    ],
+    "pasos": [
+      "Asa las tiras de calabacita y pimiento en sartén caliente 5 minutos.",
+      "Unta el hummus sobre las tortillas tibias.",
+      "Coloca espinaca y los vegetales asados.",
+      "Enrolla firme, dora 1 minuto por lado y parte a la mitad."
+    ]
+  },
+  {
+    "id": "r42",
+    "titulo": "Tostada de Aguacate y Huevo Pochado",
+    "descripcion": "Pan de masa madre tostado con aguacate machacado, limón, hojuelas de chile y huevo tierno.",
+    "imagen": "https://www.themealdb.com/images/media/meals/1550442508.jpg",
+    "categorias": ["Desayunos", "Saludable", "Rápida", "Vegetariana"],
+    "cocina": "Internacional",
+    "tiempoMin": 12,
+    "dificultad": "Fácil",
+    "porciones": 1,
+    "calorias": 340,
+    "costoMxn": 55,
+    "ingredientes": [
+      "2 rebanadas de pan artesanal",
+      "1 aguacate maduro",
+      "2 huevos",
+      "Jugo de 1/2 limón",
+      "Hojuelas de chile y ajonjolí"
+    ],
+    "pasos": [
+      "Tuesta el pan hasta quedar crujiente.",
+      "Machaca el aguacate con limón y sal sobre el pan.",
+      "Pocha los huevos en agua hirviendo suave durante 3 minutos.",
+      "Coloca encima y termina con hojuelas de chile."
+    ]
+  },
+  {
+    "id": "r43",
+    "titulo": "Avena Nocturna de Chía y Moras",
+    "descripcion": "Desayuno frío sin cocción con hojuelas de avena, bebida vegetal, chía, vainilla y moras.",
+    "imagen": "https://www.themealdb.com/images/media/meals/1550440197.jpg",
+    "categorias": ["Desayunos", "Vegana", "Saludable", "Rápida", "Económica"],
+    "cocina": "Internacional",
+    "tiempoMin": 10,
+    "dificultad": "Fácil",
+    "porciones": 1,
+    "calorias": 290,
+    "costoMxn": 45,
+    "ingredientes": [
+      "1/2 taza de avena",
+      "3/4 taza de bebida de almendra o leche",
+      "1 cda de semillas de chía",
+      "1/2 taza de moras o fresas",
+      "1 cdta de miel de maple y vainilla"
+    ],
+    "pasos": [
+      "Mezcla avena, chía, bebida vegetal, vainilla y miel en un frasco.",
+      "Refrigera toda la noche o mínimo 3 horas.",
+      "Corona por la mañana con moras frescas.",
+      "Disfruta frío o a temperatura ambiente."
+    ]
+  },
+  {
+    "id": "r44",
+    "titulo": "Huevos Rancheros en Salsa Asada",
+    "descripcion": "Tortillas doradas con frijoles refritos, huevos estrellados y salsa ranchera picante.",
+    "imagen": "https://www.themealdb.com/images/media/meals/1550441882.jpg",
+    "categorias": ["Desayunos", "Mexicana", "Picante", "Rápida", "Económica"],
+    "cocina": "Mexicana",
+    "tiempoMin": 18,
+    "dificultad": "Fácil",
+    "porciones": 2,
+    "calorias": 410,
+    "costoMxn": 65,
+    "ingredientes": [
+      "4 tortillas de maíz",
+      "4 huevos",
+      "1 taza de frijoles refritos",
+      "3 jitomates y 2 chiles jalapeños",
+      "Cilantro y queso fresco"
+    ],
+    "pasos": [
+      "Asa y licua los jitomates con los chiles, ajo y cebolla.",
+      "Fríe la salsa 5 minutos en sartén.",
+      "Unta frijoles sobre tortillas pasadas por aceite y coloca los huevos estrellados.",
+      "Baña con la salsa caliente y queso fresco."
+    ]
+  },
+  {
+    "id": "r45",
+    "titulo": "Omelette Francés de Espinaca y Champiñón",
+    "descripcion": "Tortilla francesa doblada y jugosa rellena de champiñones salteados, espinaca y queso.",
+    "imagen": "https://www.themealdb.com/images/media/meals/1550442508.jpg",
+    "categorias": ["Desayunos", "Saludable", "Rápida", "Vegetariana"],
+    "cocina": "Internacional",
+    "tiempoMin": 12,
+    "dificultad": "Fácil",
+    "porciones": 1,
+    "calorias": 310,
+    "costoMxn": 55,
+    "ingredientes": [
+      "3 huevos",
+      "80 g de champiñones fileteados",
+      "1 taza de espinaca fresca",
+      "30 g de queso manchego o gruyere",
+      "1 cdta de mantequilla"
+    ],
+    "pasos": [
+      "Saltea los champiñones y la espinaca 3 minutos y resérvalos.",
+      "Bate los huevos con sal y pimienta.",
+      "Cuaja en sartén con mantequilla a fuego medio-bajo.",
+      "Rellena con las verduras y el queso, dobla y sirve."
+    ]
+  },
+  {
+    "id": "r46",
+    "titulo": "Molletes Gratinados con Pico de Gallo",
+    "descripcion": "Bolillos tostados con frijoles negros, queso fundido y salsa fresca de jitomate y chile.",
+    "imagen": "https://www.themealdb.com/images/media/meals/uuyrrx1487327597.jpg",
+    "categorias": ["Desayunos", "Mexicana", "Rápida", "Vegetariana", "Económica"],
+    "cocina": "Mexicana",
+    "tiempoMin": 15,
+    "dificultad": "Fácil",
+    "porciones": 2,
+    "calorias": 390,
+    "costoMxn": 50,
+    "ingredientes": [
+      "2 bolillos partidos a la mitad",
+      "1 taza de frijoles refritos",
+      "120 g de queso Oaxaca o manchego",
+      "1 jitomate, cebolla y cilantro",
+      "1 chile serrano picado"
+    ],
+    "pasos": [
+      "Unta mantequilla ligera en los bolillos y tuéstalos.",
+      "Cubre con frijoles refritos y queso rallado.",
+      "Gratina en horno o sartén tapada hasta fundir.",
+      "Sirve con pico de gallo fresco encima."
+    ]
+  },
+  {
+    "id": "r47",
+    "titulo": "Smoothie Verde de Piña y Espinaca",
+    "descripcion": "Licuado refrescante de piña dulce, espinaca tierna, jengibre y agua de coco.",
+    "imagen": "https://www.themealdb.com/images/media/meals/adxcqr1618574159.jpg",
+    "categorias": ["Bebidas", "Saludable", "Vegana", "Rápida", "Desayunos"],
+    "cocina": "Internacional",
+    "tiempoMin": 5,
+    "dificultad": "Fácil",
+    "porciones": 2,
+    "calorias": 140,
+    "costoMxn": 45,
+    "ingredientes": [
+      "1 taza de piña en cubos",
+      "1 taza de espinaca lavada",
+      "1/2 plátano congelado",
+      "1 trocito de jengibre fresco",
+      "1 taza de agua de coco"
+    ],
+    "pasos": [
+      "Coloca todos los ingredientes en la licuadora.",
+      "Procesa a máxima potencia por 45 segundos hasta quedar terso.",
+      "Ajusta con hielo si lo prefieres más frío.",
+      "Sirve de inmediato."
+    ]
+  },
+  {
+    "id": "r48",
+    "titulo": "Agua Fresca de Horchata con Canela",
+    "descripcion": "Bebida mexicana cremosa de arroz remojado, canela en rama, vainilla y hielo.",
+    "imagen": "https://www.themealdb.com/images/media/meals/qxutws1486978099.jpg",
+    "categorias": ["Bebidas", "Mexicana", "Vegetariana", "Económica"],
+    "cocina": "Mexicana",
+    "tiempoMin": 20,
+    "dificultad": "Fácil",
+    "porciones": 6,
+    "calorias": 150,
+    "costoMxn": 40,
+    "ingredientes": [
+      "1 taza de arroz blanco",
+      "1 raja de canela",
+      "1 litro de agua",
+      "1/2 taza de leche evaporada o vegetal",
+      "Azúcar al gusto y vainilla"
+    ],
+    "pasos": [
+      "Remoja el arroz con la canela en agua tibia por 1 hora (o 15 min en agua caliente).",
+      "Licua muy bien y cuela con manta o colador fino.",
+      "Mezcla con el resto del agua, leche, vainilla y azúcar.",
+      "Sirve en vaso alto con abundante hielo y canela en polvo."
+    ]
+  },
+  {
+    "id": "r49",
+    "titulo": "Matcha Latte Frío con Vainilla",
+    "descripcion": "Té verde matcha batido con leche cremosa, hielo y un toque sutil de vainilla.",
+    "imagen": "https://www.themealdb.com/images/media/meals/1550440197.jpg",
+    "categorias": ["Bebidas", "Asiática", "Saludable", "Rápida", "Vegetariana"],
+    "cocina": "Asiática",
+    "tiempoMin": 7,
+    "dificultad": "Fácil",
+    "porciones": 1,
+    "calorias": 120,
+    "costoMxn": 55,
+    "ingredientes": [
+      "1 cdta de té matcha ceremonial",
+      "60 ml de agua caliente (80 °C)",
+      "180 ml de leche o bebida de avena",
+      "1 cdta de miel o jarabe de vainilla",
+      "Hielo al gusto"
+    ],
+    "pasos": [
+      "Tamiza el matcha y bátelo con el agua caliente hasta espumar.",
+      "Llena un vaso con hielo, leche y vainilla.",
+      "Vierte lentamente el matcha batido encima.",
+      "Mezcla antes de beber."
+    ]
+  },
+  {
+    "id": "r50",
+    "titulo": "Limonada de Pepino y Hierbabuena",
+    "descripcion": "Bebida ligera y refrescante con pepino licuado, jugo de limón verde y hierbabuena.",
+    "imagen": "https://www.themealdb.com/images/media/meals/wvqpwt1468339226.jpg",
+    "categorias": ["Bebidas", "Saludable", "Vegana", "Rápida", "Económica"],
+    "cocina": "Internacional",
+    "tiempoMin": 8,
+    "dificultad": "Fácil",
+    "porciones": 4,
+    "calorias": 65,
+    "costoMxn": 35,
+    "ingredientes": [
+      "1 pepino pelado",
+      "4 limones en jugo",
+      "10 hojas de hierbabuena",
+      "1 litro de agua fría",
+      "Endulzante al gusto y hielo"
+    ],
+    "pasos": [
+      "Licua el pepino con la hierbabuena y un vaso de agua.",
+      "Cuela sobre una jarra con el resto del agua fría.",
+      "Añade el jugo de limón y endulza ligeramente.",
+      "Sirve con hielo y rodajas de pepino."
+    ]
+  },
+  {
+    "id": "r51",
+    "titulo": "Café Dalgona Batido",
+    "descripcion": "Espuma sedosa de café instantáneo sobre leche fría con hielo.",
+    "imagen": "https://www.themealdb.com/images/media/meals/wyrqqq1468233628.jpg",
+    "categorias": ["Bebidas", "Postres", "Rápida", "Vegetariana", "Económica"],
+    "cocina": "Asiática",
+    "tiempoMin": 8,
+    "dificultad": "Fácil",
+    "porciones": 1,
+    "calorias": 135,
+    "costoMxn": 30,
+    "ingredientes": [
+      "2 cdas de café soluble",
+      "2 cdas de azúcar",
+      "2 cdas de agua caliente",
+      "200 ml de leche fría",
+      "Hielo"
+    ],
+    "pasos": [
+      "Bate el café, el azúcar y el agua caliente hasta formar picos firmes.",
+      "Sirve hielo y leche fría en un vaso.",
+      "Coloca la espuma de café encima.",
+      "Revuelve suavemente al tomar."
+    ]
+  },
+  {
+    "id": "r52",
+    "titulo": "Sopa de Tortilla Azteca",
+    "descripcion": "Caldo especiado de jitomate y chile pasilla con tiras de tortilla crujientes, aguacate y queso.",
+    "imagen": "https://www.themealdb.com/images/media/meals/58oia61564916529.jpg",
+    "categorias": ["Mexicana", "Sopa", "Picante", "Económica"],
+    "cocina": "Mexicana",
+    "tiempoMin": 30,
+    "dificultad": "Fácil",
+    "porciones": 4,
+    "calorias": 320,
+    "costoMxn": 85,
+    "ingredientes": [
+      "4 jitomates maduros",
+      "1 chile pasilla desvenado",
+      "6 tortillas en tiras doradas",
+      "1 litro de caldo de pollo o verduras",
+      "Aguacate, queso panela y crema"
+    ],
+    "pasos": [
+      "Asa los jitomates con ajo y cebolla; licua con el chile pasilla tostado.",
+      "Sofríe la salsa y agrega el caldo y una rama de epazote.",
+      "Hierve 12 minutos a fuego suave.",
+      "Sirve con tiras de tortilla, aguacate, queso y crema."
+    ]
+  },
+  {
+    "id": "r53",
+    "titulo": "Pollo Tikka Masala con Naan",
+    "descripcion": "Trozos de pollo especiados en salsa cremosa de jitomate, garam masala y jengibre.",
+    "imagen": "https://www.themealdb.com/images/media/meals/wyxwsp1486979827.jpg",
+    "categorias": ["Asiática", "Plato fuerte", "Picante"],
+    "cocina": "Asiática",
+    "tiempoMin": 45,
+    "dificultad": "Media",
+    "porciones": 4,
+    "calorias": 540,
+    "costoMxn": 165,
+    "ingredientes": [
+      "500 g de pechuga de pollo",
+      "150 g de yogur natural",
+      "400 g de puré de jitomate",
+      "2 cdtas de garam masala y cúrcuma",
+      "100 ml de crema o leche de coco"
+    ],
+    "pasos": [
+      "Marina el pollo con yogur y especias 20 minutos; dóralo en sartén.",
+      "Prepara la salsa sofriendo ajo, jengibre, garam masala y jitomate.",
+      "Agrega la crema y el pollo; cocina 10 minutos.",
+      "Sirve con pan naan tibio o arroz basmati."
+    ]
+  },
+  {
+    "id": "r54",
+    "titulo": "Paella Valenciana de Mariscos",
+    "descripcion": "Arroz bomba dorado con azafrán, camarones, mejillones, pimiento rojo y caldo de pescado.",
+    "imagen": "https://www.themealdb.com/images/media/meals/1520084413.jpg",
+    "categorias": ["Mediterránea", "Plato fuerte", "Tradicional"],
+    "cocina": "Mediterránea",
+    "tiempoMin": 50,
+    "dificultad": "Difícil",
+    "porciones": 4,
+    "calorias": 510,
+    "costoMxn": 240,
+    "ingredientes": [
+      "300 g de arroz bomba o redondo",
+      "250 g de camarones",
+      "200 g de mejillones o almejas",
+      "1 pimiento rojo y 2 jitomates rallados",
+      "Azafrán y 900 ml de caldo caliente"
+    ],
+    "pasos": [
+      "Sofríe el pimiento y el jitomate en paellera con aceite de oliva.",
+      "Agrega el arroz, el azafrán y mezcla 2 minutos.",
+      "Vierte el caldo caliente y cocina 16 minutos sin mover el arroz.",
+      "Coloca los mariscos encima en los últimos 5 minutos y deja reposar."
+    ]
+  },
+  {
+    "id": "r55",
+    "titulo": "Gnocchi a la Sorrentina",
+    "descripcion": "Ñoquis de papa suaves horneados en salsa marinara de albahaca y mozzarella derretida.",
+    "imagen": "https://www.themealdb.com/images/media/meals/ustsqw1468250014.jpg",
+    "categorias": ["Italiana", "Plato fuerte", "Vegetariana", "Rápida"],
+    "cocina": "Italiana",
+    "tiempoMin": 25,
+    "dificultad": "Fácil",
+    "porciones": 3,
+    "calorias": 460,
+    "costoMxn": 110,
+    "ingredientes": [
+      "500 g de gnocchi de papa",
+      "350 g de salsa de tomate con albahaca",
+      "150 g de mozzarella en cubos",
+      "30 g de parmesano",
+      "Aceite de oliva"
+    ],
+    "pasos": [
+      "Cuece los gnocchi hasta que floten y escúrrelos.",
+      "Mézclalos con la salsa de tomate caliente y la mitad del queso.",
+      "Pasa a un refractario, cubre con mozzarella y parmesano.",
+      "Gratina 8 minutos hasta burbujear."
+    ]
+  },
+  {
+    "id": "r56",
+    "titulo": "Bibimbap Coreano de Vegetales",
+    "descripcion": "Tazón de arroz con espinaca, zanahoria, champiñones, huevo frito y salsa picante gochujang.",
+    "imagen": "https://www.themealdb.com/images/media/meals/1529444830.jpg",
+    "categorias": ["Asiática", "Saludable", "Picante", "Vegetariana", "Plato fuerte"],
+    "cocina": "Asiática",
+    "tiempoMin": 28,
+    "dificultad": "Media",
+    "porciones": 2,
+    "calorias": 450,
+    "costoMxn": 105,
+    "ingredientes": [
+      "2 tazas de arroz cocido",
+      "1 zanahoria en juliana y 1 taza de espinaca",
+      "120 g de champiñones",
+      "2 huevos",
+      "2 cdas de pasta gochujang y aceite de ajonjolí"
+    ],
+    "pasos": [
+      "Saltea por separado la zanahoria, la espinaca y los champiñones con ajo.",
+      "Fríe los huevos dejando la yema tierna.",
+      "Sirve el arroz en tazones y acomoda los vegetales por sección.",
+      "Corona con el huevo y una cucharada de gochujang."
+    ]
+  },
+  {
+    "id": "r57",
+    "titulo": "Crema de Calabaza Rostizada",
+    "descripcion": "Sopa aterciopelada de calabaza de castilla asada con cebolla, jengibre y semillas tostadas.",
+    "imagen": "https://www.themealdb.com/images/media/meals/syqypv1486981727.jpg",
+    "categorias": ["Saludable", "Vegana", "Sopa", "Económica"],
+    "cocina": "Internacional",
+    "tiempoMin": 35,
+    "dificultad": "Fácil",
+    "porciones": 4,
+    "calorias": 210,
+    "costoMxn": 65,
+    "ingredientes": [
+      "700 g de calabaza en cubos",
+      "1 cebolla y 2 dientes de ajo",
+      "1 cdta de jengibre rallado",
+      "700 ml de caldo de verduras",
+      "Semillas de calabaza tostadas"
+    ],
+    "pasos": [
+      "Rostiza la calabaza con aceite de oliva a 200 °C por 25 minutos.",
+      "Sofríe cebolla, ajo y jengibre en una olla.",
+      "Agrega la calabaza y el caldo; licua hasta obtener textura tersa.",
+      "Sirve caliente con semillas tostadas encima."
+    ]
+  },
+  {
+    "id": "r58",
+    "titulo": "Tarta Rústica de Manzana y Canela",
+    "descripcion": "Hojaldre dorado relleno de manzanas caramelizadas con canela, limón y azúcar mascabado.",
+    "imagen": "https://www.themealdb.com/images/media/meals/wyrqqq1468233628.jpg",
+    "categorias": ["Postres", "Vegetariana", "Económica"],
+    "cocina": "Internacional",
+    "tiempoMin": 40,
+    "dificultad": "Fácil",
+    "porciones": 6,
+    "calorias": 320,
+    "costoMxn": 95,
+    "ingredientes": [
+      "1 lámina de masa hojaldre",
+      "4 manzanas amarillas en láminas",
+      "3 cdas de azúcar mascabado",
+      "1 cdta de canela molida",
+      "20 g de mantequilla y jugo de 1/2 limón"
+    ],
+    "pasos": [
+      "Mezcla las manzanas con azúcar, canela y jugo de limón.",
+      "Extiende el hojaldre y acomoda las manzanas al centro dejando bordes libres.",
+      "Dobla los bordes hacia adentro y agrega trocitos de mantequilla.",
+      "Hornea a 190 °C por 28 minutos hasta dorar."
+    ]
+  }
+]

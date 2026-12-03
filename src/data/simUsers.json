@@ -1,0 +1,203 @@
+[
+  {
+    "id": "u01",
+    "nombre": "Sofía Vega",
+    "personalidad": "La vegana fit",
+    "descripcion": "Busca platillos ligeros a base de plantas, bowls nutritivos y desayunos frescos.",
+    "avatarColor": "#5f7a52",
+    "iniciales": "SV",
+    "categoriasFavoritas": ["Vegana", "Saludable", "Mediterránea"],
+    "calificaciones": {
+      "r17": 5, "r19": 5, "r23": 5, "r24": 5, "r37": 5, "r38": 5,
+      "r39": 4, "r41": 5, "r43": 5, "r47": 5, "r50": 4, "r57": 4,
+      "r20": 4, "r16": 3, "r01": 1, "r10": 1, "r25": 1, "r27": 1,
+      "r31": 2, "r34": 2
+    },
+    "favoritos": ["r17", "r19", "r37", "r41", "r43", "r47"],
+    "vistas": ["r17", "r19", "r23", "r24", "r37", "r38", "r41", "r43", "r47", "r57"]
+  },
+  {
+    "id": "u02",
+    "nombre": "Mateo Ríos",
+    "personalidad": "El fan de lo picante",
+    "descripcion": "Si no pica, no sabe igual. Ama la cocina mexicana intensa y los salteados asiáticos con chile.",
+    "avatarColor": "#a44a3f",
+    "iniciales": "MR",
+    "categoriasFavoritas": ["Mexicana", "Picante", "Asiática"],
+    "calificaciones": {
+      "r01": 5, "r02": 5, "r03": 5, "r04": 5, "r06": 5, "r14": 4,
+      "r17": 4, "r38": 4, "r44": 5, "r52": 5, "r53": 5, "r56": 4,
+      "r20": 2, "r28": 2, "r30": 2, "r33": 2, "r35": 1, "r43": 1,
+      "r47": 2, "r57": 2
+    },
+    "favoritos": ["r01", "r02", "r04", "r44", "r52", "r53"],
+    "vistas": ["r01", "r02", "r03", "r04", "r06", "r14", "r44", "r52", "r53", "r56"]
+  },
+  {
+    "id": "u03",
+    "nombre": "Camila Dulce",
+    "personalidad": "La golosa de postres",
+    "descripcion": "Siempre deja espacio para el postre, el café batido y los desayunos dulces.",
+    "avatarColor": "#b88b72",
+    "iniciales": "CD",
+    "categoriasFavoritas": ["Postres", "Bebidas", "Desayunos"],
+    "calificaciones": {
+      "r30": 5, "r31": 5, "r32": 5, "r33": 5, "r34": 5, "r35": 4,
+      "r36": 5, "r58": 5, "r28": 5, "r48": 4, "r49": 4, "r51": 5,
+      "r04": 2, "r06": 1, "r19": 2, "r24": 2, "r39": 2, "r52": 2,
+      "r54": 2
+    },
+    "favoritos": ["r30", "r31", "r32", "r34", "r36", "r51", "r58"],
+    "vistas": ["r30", "r31", "r32", "r33", "r34", "r36", "r51", "r58", "r28"]
+  },
+  {
+    "id": "u04",
+    "nombre": "Diego Exprés",
+    "personalidad": "El que solo cocina rápido",
+    "descripcion": "Tiene prisa entre clases; prefiere recetas de 20 minutos o menos y pocos pasos.",
+    "avatarColor": "#c5a376",
+    "iniciales": "DE",
+    "categoriasFavoritas": ["Rápida", "Desayunos", "Económica"],
+    "calificaciones": {
+      "r02": 5, "r05": 5, "r11": 5, "r12": 4, "r16": 5, "r20": 4,
+      "r25": 4, "r28": 5, "r29": 5, "r42": 5, "r45": 4, "r46": 5,
+      "r47": 4, "r50": 4, "r04": 1, "r10": 1, "r27": 2, "r33": 1,
+      "r54": 1
+    },
+    "favoritos": ["r05", "r11", "r16", "r28", "r42", "r46"],
+    "vistas": ["r02", "r05", "r11", "r12", "r16", "r28", "r29", "r42", "r46"]
+  },
+  {
+    "id": "u05",
+    "nombre": "Marco Rossi",
+    "personalidad": "Amante de lo italiano",
+    "descripcion": "Disfruta las pastas al dente, pizzas artesanales, risottos y un buen tiramisú.",
+    "avatarColor": "#b0935b",
+    "iniciales": "MI",
+    "categoriasFavoritas": ["Italiana", "Plato fuerte", "Postres"],
+    "calificaciones": {
+      "r07": 5, "r08": 5, "r09": 5, "r10": 5, "r11": 5, "r12": 4,
+      "r30": 5, "r55": 5, "r20": 4, "r21": 4, "r26": 4, "r01": 2,
+      "r04": 2, "r14": 2, "r17": 2, "r38": 2, "r44": 2, "r56": 2
+    },
+    "favoritos": ["r07", "r08", "r09", "r10", "r30", "r55"],
+    "vistas": ["r07", "r08", "r09", "r10", "r11", "r12", "r30", "r55"]
+  },
+  {
+    "id": "u06",
+    "nombre": "Lucas Morales",
+    "personalidad": "El estudiante con poco presupuesto",
+    "descripcion": "Optimiza cada peso: recetas rendidoras, rápidas y con ingredientes accesibles.",
+    "avatarColor": "#6f6a5e",
+    "iniciales": "LM",
+    "categoriasFavoritas": ["Económica", "Mexicana", "Rápida"],
+    "calificaciones": {
+      "r02": 5, "r03": 4, "r05": 5, "r11": 4, "r16": 5, "r22": 4,
+      "r26": 5, "r34": 4, "r36": 4, "r39": 5, "r43": 4, "r46": 5,
+      "r48": 5, "r51": 4, "r52": 4, "r10": 1, "r21": 1, "r54": 1,
+      "r14": 2, "r30": 2
+    },
+    "favoritos": ["r02", "r05", "r16", "r26", "r39", "r46", "r48"],
+    "vistas": ["r02", "r05", "r11", "r16", "r26", "r39", "r46", "r48", "r51"]
+  },
+  {
+    "id": "u07",
+    "nombre": "Hana Tanaka",
+    "personalidad": "Exploradora asiática",
+    "descripcion": "Fanática de caldos profundos, fideos salteados, curry aromático y té matcha.",
+    "avatarColor": "#4f6d7a",
+    "iniciales": "HT",
+    "categoriasFavoritas": ["Asiática", "Sopa", "Saludable"],
+    "calificaciones": {
+      "r13": 5, "r14": 5, "r15": 5, "r16": 4, "r17": 5, "r18": 5,
+      "r49": 5, "r51": 4, "r53": 4, "r56": 5, "r06": 4, "r19": 4,
+      "r37": 4, "r10": 2, "r25": 1, "r26": 1, "r27": 2, "r33": 2
+    },
+    "favoritos": ["r13", "r14", "r15", "r17", "r18", "r49", "r56"],
+    "vistas": ["r13", "r14", "r15", "r16", "r17", "r18", "r49", "r53", "r56"]
+  },
+  {
+    "id": "u08",
+    "nombre": "Elena Costa",
+    "personalidad": "Cocina fresca mediterránea",
+    "descripcion": "Prefiere aceite de oliva, hierbas frescas, pescados, garbanzos y vegetales de temporada.",
+    "avatarColor": "#7c8d6b",
+    "iniciales": "EC",
+    "categoriasFavoritas": ["Mediterránea", "Saludable", "Italiana"],
+    "calificaciones": {
+      "r19": 5, "r20": 5, "r21": 5, "r22": 5, "r23": 5, "r24": 5,
+      "r54": 5, "r11": 4, "r12": 5, "r39": 4, "r40": 4, "r41": 4,
+      "r42": 4, "r25": 1, "r26": 2, "r27": 1, "r31": 2, "r34": 1
+    },
+    "favoritos": ["r19", "r20", "r21", "r22", "r23", "r54"],
+    "vistas": ["r19", "r20", "r21", "r22", "r23", "r24", "r54", "r12"]
+  },
+  {
+    "id": "u09",
+    "nombre": "Bruno Parrilla",
+    "personalidad": "Fan de platos fuertes y americana",
+    "descripcion": "Le gustan las porciones generosas, carnes asadas, hamburguesas y pastas gratinadas.",
+    "avatarColor": "#8c5a3c",
+    "iniciales": "BP",
+    "categoriasFavoritas": ["Americana", "Plato fuerte", "Mexicana"],
+    "calificaciones": {
+      "r25": 5, "r26": 5, "r27": 5, "r29": 4, "r01": 5, "r03": 4,
+      "r04": 4, "r07": 4, "r08": 4, "r10": 5, "r15": 4, "r31": 4,
+      "r17": 1, "r19": 2, "r23": 1, "r24": 1, "r37": 1, "r43": 1,
+      "r47": 1, "r50": 2
+    },
+    "favoritos": ["r25", "r26", "r27", "r01", "r10"],
+    "vistas": ["r25", "r26", "r27", "r01", "r04", "r10", "r15"]
+  },
+  {
+    "id": "u10",
+    "nombre": "Valeria Solís",
+    "personalidad": "Reina de desayunos y bebidas",
+    "descripcion": "Su momento favorito del día es el brunch: tostadas, hotcakes, smoothies y cafés.",
+    "avatarColor": "#c08d6c",
+    "iniciales": "VS",
+    "categoriasFavoritas": ["Desayunos", "Bebidas", "Saludable"],
+    "calificaciones": {
+      "r02": 4, "r22": 5, "r28": 5, "r29": 4, "r42": 5, "r43": 5,
+      "r44": 4, "r45": 5, "r46": 4, "r47": 5, "r48": 4, "r49": 5,
+      "r50": 5, "r51": 5, "r35": 4, "r04": 2, "r10": 2, "r27": 2,
+      "r54": 2
+    },
+    "favoritos": ["r22", "r28", "r42", "r45", "r47", "r49", "r51"],
+    "vistas": ["r22", "r28", "r42", "r43", "r45", "r47", "r49", "r50", "r51"]
+  },
+  {
+    "id": "u11",
+    "nombre": "Sebastián Luna",
+    "personalidad": "Gourmet tradicional",
+    "descripcion": "Aprecia las recetas clásicas de familia: pozole, lasaña, risotto, flan y tarta de manzana.",
+    "avatarColor": "#5b4f47",
+    "iniciales": "SL",
+    "categoriasFavoritas": ["Mexicana", "Italiana", "Postres"],
+    "calificaciones": {
+      "r01": 4, "r03": 5, "r04": 5, "r07": 5, "r09": 5, "r10": 5,
+      "r30": 4, "r33": 5, "r34": 4, "r52": 5, "r54": 4, "r55": 4,
+      "r58": 5, "r17": 2, "r24": 2, "r38": 2, "r41": 2, "r43": 2,
+      "r47": 2
+    },
+    "favoritos": ["r03", "r04", "r07", "r09", "r10", "r33", "r58"],
+    "vistas": ["r03", "r04", "r07", "r09", "r10", "r33", "r52", "r58"]
+  },
+  {
+    "id": "u12",
+    "nombre": "Nadia Quintero",
+    "personalidad": "Equilibrio diario",
+    "descripcion": "Combina comida saludable y práctica entre semana con platillos mediterráneos y asiáticos.",
+    "avatarColor": "#6a7b6e",
+    "iniciales": "NQ",
+    "categoriasFavoritas": ["Saludable", "Rápida", "Mediterránea"],
+    "calificaciones": {
+      "r06": 4, "r11": 4, "r12": 5, "r15": 4, "r17": 4, "r19": 5,
+      "r20": 5, "r21": 5, "r28": 4, "r35": 4, "r37": 5, "r39": 4,
+      "r40": 5, "r42": 5, "r47": 4, "r56": 4, "r25": 2, "r26": 2,
+      "r27": 1, "r34": 2
+    },
+    "favoritos": ["r12", "r19", "r20", "r21", "r37", "r40", "r42"],
+    "vistas": ["r12", "r15", "r19", "r20", "r21", "r37", "r40", "r42", "r56"]
+  }
+]

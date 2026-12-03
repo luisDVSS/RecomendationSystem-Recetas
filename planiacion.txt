@@ -1,0 +1,100 @@
+Vas a construir de principio a fin un sitio web universitario. Trabaja por fases, y al terminar cada fase dime qué hiciste antes de seguir.
+
+# CONTEXTO
+Tarea 12 "Implementación de un sistema de recomendación simulado" de la materia Sistemas para la Toma de Decisiones (Licenciatura en Ingeniería de Software, Facultad de Ingeniería Mochis, UAS, Grupo 301).
+Temática: RECETAS DE COCINA (mezcla internacional).
+Nombre del sitio: **EatTeam** (juego de palabras con "eat 'em", "cómetelos").
+Equipo (va en la sección "Acerca de"):
+- Díaz Mondaca José Luis
+- Cervantez López Raúl
+- Muro López Sean Josué
+
+# FASE 0. PREGÚNTAME ANTES DE ESCRIBIR CÓDIGO
+Antes de empezar, hazme estas preguntas y espera mis respuestas:
+1. Stack tecnológico. Propón 3 o 4 opciones con pros y contras (ej. React+Vite+Firebase, Next.js+Supabase en Vercel, Flask+SQLite en Render, etc.). Condición obligatoria: que se pueda publicar GRATIS en internet con un enlace público, porque el sitio debe estar en línea para que el profesor lo revise.
+2. Nombre del profesor de la materia (para la hoja de presentación).
+3. Si ya tengo cuentas creadas en el servicio de hosting o BD que elijamos.
+Después de que conteste, muéstrame un plan breve (estructura de carpetas, modelo de datos, páginas) y espera mi OK.
+
+# REQUERIMIENTOS FUNCIONALES (TODOS OBLIGATORIOS)
+
+## 1. Catálogo de ítems: mínimo 55 recetas
+Recetas reales y variadas: mexicana, italiana, asiática, mediterránea, americana, postres, saludable/vegana, desayunos, bebidas, etc. Cada receta lleva:
+- id, título, descripción corta (1-2 líneas)
+- imagen: URL REAL de internet de una foto del platillo. Prefiere las imágenes de TheMealDB (https://www.themealdb.com/images/media/meals/...) o Unsplash. Verifica que cada URL cargue. Agrega `onError` con un placeholder bonito (color de la paleta + nombre del platillo) por si alguna falla.
+- **categorías** (arreglo, OBLIGATORIO; se usa para el arranque en frío). Ej: ["Mexicana", "Plato fuerte", "Picante"]
+- tipo de cocina, tiempo de preparación (min), dificultad (Fácil/Media/Difícil), porciones, calorías aprox., costo estimado (MXN)
+- lista de ingredientes y pasos de preparación (cortos pero reales)
+Los ítems son estáticos: cárgalos con un script de seed/simulación (JSON + seed a la BD).
+
+## 2. Usuarios simulados: mínimo 12
+Cada uno con una "personalidad" de gustos coherente (ej. "la vegana fit", "el fan de lo picante", "el goloso de postres", "el que solo cocina rápido", "amante de lo italiano", "el estudiante con poco presupuesto"...), con nombre y avatar.
+Cada usuario simulado califica entre 15 y 25 recetas (1-5 estrellas), de forma CONSISTENTE con su personalidad (alto en lo que le gusta, bajo en lo que no) y con algo de ruido realista. También simula vistas y favoritos. Personalidades que se traslapen parcialmente, para que las similitudes salgan variadas (positivas, cercanas a 0 y negativas).
+
+## 3. Registro de nuevo usuario (será el profesor) + prevención de arranque en frío
+- Registro/login sencillo (nombre, correo, contraseña).
+- Onboarding al registrarse: elegir mínimo 3 categorías favoritas (tarjetas visuales seleccionables) y, opcional, preferencias como "vegetariano" o "menos de 30 min".
+- DESDE EL PRIMER MOMENTO, antes de cualquier calificación, la página de inicio ya muestra recomendaciones basadas en sus categorías elegidas + popularidad (promedio bayesiano de calificaciones, para que una receta con una sola calificación de 5 no le gane a una con 20 calificaciones de 4.6).
+
+## 4. Interacciones del nuevo usuario (actualizan las recomendaciones al instante)
+- **Ver receta** (abrir el detalle): señal implícita, suma peso a sus categorías.
+- **Guardar en favoritos** (corazón): si no hay estrellas, cuenta como calificación implícita de 4.
+- **Calificar con estrellas 1-5**: calificación explícita (tiene prioridad sobre la implícita).
+Después de cada interacción las recomendaciones se recalculan sin recargar la página.
+
+## 5. Motor de recomendación: SIMILITUD DEL COSENO AJUSTADO
+Filtrado colaborativo usuario-usuario con coseno ajustado (centrar cada calificación restando el promedio del usuario):
+
+sim(u,v) = Σ_i (r_ui − r̄_u)(r_vi − r̄_v) / ( √Σ_i (r_ui − r̄_u)² · √Σ_i (r_vi − r̄_v)² )
+(sumatorias sobre los ítems calificados por ambos usuarios)
+
+Predicción para un ítem no calificado:
+p(u,i) = r̄_u + Σ_v sim(u,v)·(r_vi − r̄_v) / Σ_v |sim(u,v)|
+usando los k vecinos más similares (k = 5, configurable) con similitud > 0 que sí calificaron el ítem.
+
+Estrategia híbrida por etapas:
+- 0 calificaciones: recomendación por categorías del onboarding + popularidad.
+- 1-2 calificaciones: mezcla de contenido (categorías) y colaborativo.
+- 3 o más: domina el colaborativo con coseno ajustado; las categorías solo desempatan o rellenan.
+Nunca recomendar recetas que el usuario ya calificó. Implementa el algoritmo a mano (sin librerías de recomendación) y en un módulo aparte y bien comentado (`recommender`), porque se va a explicar en clase.
+
+## 6. Módulo explicativo "¿Cómo te recomendamos?" (MUY IMPORTANTE, se evalúa)
+Página dedicada, visual y didáctica, con poco texto y mucho diagrama/tabla:
+a) **Matriz de calificaciones** usuarios × recetas (tabla tipo heatmap con la paleta del sitio, celdas vacías visibles), incluyendo al usuario actual resaltado.
+b) Promedio de cada usuario y la matriz centrada (r − r̄).
+c) **Similitud del usuario actual con todos los demás usuarios**: barras horizontales ordenadas de mayor a menor, con valores entre −1 y 1, y los k vecinos elegidos marcados.
+d) **Paso a paso de una recomendación**: al elegir una receta recomendada, mostrar la fórmula con los números reales sustituidos (vecinos, sus calificaciones, similitudes y resultado final).
+e) Explicación breve de las etapas de arranque en frío.
+f) En cada tarjeta recomendada del inicio, un chip "¿Por qué?" (ej. "A 3 usuarios parecidos a ti les encantó" o "Porque elegiste Italiana").
+Todo se actualiza en vivo conforme el usuario interactúa.
+
+## 7. Secciones del sitio
+- **Inicio**: hero + "Recomendado para ti" + "Lo más popular" + "Porque te gustó X".
+- **Explorar**: catálogo completo con búsqueda y filtros (categoría, tiempo, dificultad, calorías).
+- **Detalle de receta**: foto grande, info, ingredientes, pasos, estrellas, favorito, recetas similares.
+- **Mi perfil**: mis calificaciones, favoritos, historial de vistas, mis categorías (editables).
+- **¿Cómo te recomendamos?**: el módulo del punto 6.
+- **Acerca de**: qué es EatTeam, materia, universidad y tarjetas de los 3 integrantes del equipo.
+- Extra útil para la revisión: botón "Reiniciar demo" que borra las interacciones del usuario actual.
+
+# DISEÑO VISUAL
+Estilo **Modern Boho / Organic Editorial Aesthetic**: formas redondeadas y curvas, esquinas muy redondeadas, arcos (imágenes con marco en arco), blobs orgánicos de fondo, textura de grano sutil, mucho aire, look de revista de cocina.
+Paleta OBLIGATORIA (úsala como variables CSS/tokens):
+- Blanco Alabastro `#F4F1EA`: fondo principal
+- Lino Crudo `#E2D9C8`: superficies/tarjetas
+- Roble Dorado `#C5A376`: acento principal
+- Arcilla Suave `#B88B72`: acento secundario, estados hover
+- Latón Envejecido `#B0935B`: estrellas, detalles, bordes
+- Carbón Tierra `#3A3B36`: texto y elementos oscuros
+Tipografía: serif editorial para títulos (Fraunces, Cormorant Garamond o Playfair Display) + sans limpia para texto (DM Sans o Inter). Animaciones suaves y discretas (hover, transiciones), nada exagerado. Responsive (que se vea bien en celular). Cuida el contraste para que el texto se lea bien.
+
+# FASE FINAL: DESPLIEGUE Y ENTREGA
+1. Publica el sitio en el hosting elegido y dame el **enlace público** funcionando. Verifica que el seed de datos esté cargado en producción.
+2. Pruébalo de punta a punta: registro → onboarding → recomendaciones iniciales → calificar 3 o más recetas → ver cómo cambian → revisar el módulo explicativo. Corrige lo que falle.
+3. Genera la **hoja de presentación** (HTML imprimible a PDF): UAS, Facultad de Ingeniería Mochis, Lic. en Ingeniería de Software, materia, profesor, "Tarea 12. Implementación de un sistema de recomendación simulado", integrantes, Grupo 301, fecha y el enlace al sitio (también como código QR).
+4. Escribe un README con: cómo correrlo en local, cómo desplegarlo, estructura del proyecto y explicación del algoritmo.
+
+# REGLAS
+- No inventes requerimientos fuera de esta lista sin preguntarme.
+- Código limpio, comentado en español, y la interfaz completamente en español.
+- Si algo bloquea (API, imagen, deploy), dime qué pasó y propón alternativa en vez de dejarlo a medias.
